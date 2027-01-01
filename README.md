@@ -1,6 +1,6 @@
 # Narzetts Portfolio — Dennis Naufal Orlando
 
-Website portfolio pribadi milik **Dennis Naufal Orlando (Narzetts)** yang berisi profil, riwayat pendidikan dan organisasi, prestasi, keahlian, tools, dokumentasi **28 proyek**, kontak, serta **Galeri Foto** berisi **7 album dan 533 foto** yang tampil inline di section Projects.
+Website portfolio pribadi milik **Dennis Naufal Orlando (Narzetts)** yang berisi profil, riwayat pendidikan dan organisasi, prestasi, keahlian, tools, dokumentasi **29 proyek**, kontak, serta **Galeri Foto** berisi **7 album dan 533 foto** yang tampil inline di section Projects.
 
 Seluruh situs dibangun dengan **HTML5, CSS3, dan JavaScript vanilla** (tanpa framework, tanpa build tool, tanpa backend) dan dapat dijalankan langsung dari browser maupun dari web server statis.
 
@@ -10,7 +10,7 @@ Seluruh situs dibangun dengan **HTML5, CSS3, dan JavaScript vanilla** (tanpa fra
 | Peran | Web Developer, UI Designer, Video Editor |
 | Halaman utama | `index.html` — portfolio satu halaman dengan 6 kartu kategori (termasuk Dokumentasi inline) |
 | Halaman galeri lama | `galeri/index.html` — pengalih ke `../index.html#dokumentasi` |
-| Jumlah proyek | 28 proyek dalam 5 kategori |
+| Jumlah proyek | 29 proyek dalam 5 kategori |
 | Jumlah album | 7 album, 533 foto (180 individu, 353 kelompok) |
 | Teknologi | HTML5, CSS3, JavaScript ES6+ |
 | Pihak ketiga | Google Fonts (Space Grotesk, Space Mono), JSZip (vendor lokal), font Nunito Sans (lokal) |
@@ -190,7 +190,7 @@ Urutan elemen di `index.html`:
 - Gambar profil `images/foto.webp` (736×899) di kolom kiri.
 - Label section **About Me**, judul **Membangun Pengalaman Digital yang Bermakna**, dan tiga paragraf yang menjelaskan minat pada teknologi serta kreativitas digital.
 - Tiga kartu statistik dengan animasi angka:
-  - **28 Projects** — nilai `data-count` disinkronkan otomatis dari `projectsData.length` saat `DOMContentLoaded`; HTML awal berisi `data-count="28"`.
+  - **29 Projects** — nilai `data-count` disinkronkan otomatis dari `projectsData.length` saat `DOMContentLoaded`; HTML awal berisi `data-count="29"`.
   - **4 Languages** — bahasa pemrograman di section Skills.
   - **6 Tools** — jumlah kartu di section Tools.
 
@@ -253,7 +253,7 @@ Catatan: folder `images/app-icon/` masih menyimpan dua berkas yang tidak direfer
 - Bilah bawah kartu menampilkan nama kategori dan jumlah karya yang dihitung otomatis dari data (`projectsData` untuk proyek, `window.Galeri.stats` untuk Dokumentasi: `7 album · 533 foto`). Kartu aktif memakai border lime, hard shadow `10px 10px 0`, dan bilah lime; pada layar ≥861px kartu tidak aktif diredam (opacity 0.55 + `saturate(0.35)`) dan kembali penuh saat hover/fokus. Di layar ≤860px semua kartu tampil berwarna.
 - Setiap kartu adalah `<button type="button">` dengan `aria-pressed` dan `aria-controls` (mendukung `Enter`/`Space`). Tanpa hash di URL, state awal adalah **Web Dev**; jika URL saat dibuka memuat hash kategori yang didukung, kategori itu yang aktif. Dokumentasi memuat skrip dan data galeri secara malas saat pertama kali dibuka.
 - Kategori proyek (`web`, `design`, `video`, `wordpress`, `spreadsheet`) merender kartu proyek ke `#projectsGrid` dari `projectsData` (lihat [Data Proyek](#data-proyek)); `dokumentasi` menampilkan panel galeri inline `#galeriPanel`.
-- Panel proyek (`#projectsPanel`) dipisahkan dari pemilih kategori dengan jeda `margin-top: 36px` (sama dengan `#galeriPanel`) dan memiliki kepala panel bergaya sama dengan Dokumentasi: eyebrow `Koleksi Proyek` serta judul besar `#projectsTitle` yang berubah sesuai kategori (**Web Development**, **UI/UX Design**, **Video Production**, **WordPress Development**, **Spreadsheet**) dan jumlah `#projectsCount` (mis. `16 proyek`).
+- Panel proyek (`#projectsPanel`) dipisahkan dari pemilih kategori dengan jeda `margin-top: 36px` (sama dengan `#galeriPanel`) dan memiliki kepala panel bergaya sama dengan Dokumentasi: eyebrow `Koleksi Proyek` serta judul besar `#projectsTitle` yang berubah sesuai kategori (**Web Development**, **UI/UX Design**, **Video Production**, **WordPress Development**, **Spreadsheet**) dan jumlah `#projectsCount` (mis. `17 proyek`).
 - Seluruh proyek pada kategori aktif dirender ke `#projectsGrid` tanpa paginasi (misalnya 16 kartu untuk Web Dev); urutan kartu mengikuti urutan objek di `projectsData`.
 - Hash URL yang didukung: `#web`, `#dokumentasi`, `#design`, `#video`, `#wordpress`, `#spreadsheet`; alias lama `#projects`/`#webdev`/`#web-dev` mengarah ke Web Dev, `#galeri`/`#gallery`/`#docs` ke Dokumentasi. Perubahan hash (`hashchange`) ikut mengaktifkan kategori; hash yang tidak dikenal diabaikan.
 - Setiap kartu berisi:
@@ -534,78 +534,79 @@ Verifikasi isi folder: masing-masing folder berisi **533 berkas** dengan himpuna
 
 ## Data Proyek
 
-Seluruh data proyek didefinisikan di array `projectsData` pada `script.js` (baris 1–385). Total **28 proyek**.
+Seluruh data proyek didefinisikan di array `projectsData` pada `script.js` (baris 1–400). Total **29 proyek**.
 
 ### Sebaran Kategori
 
 | Kategori | Nilai `filter` | Jumlah | Kartu kategori |
 | :--- | :---: | :---: | :--- |
-| Web Development | `web` | 16 | Web Dev |
+| Web Development | `web` | 17 | Web Dev |
 | WordPress Development | `wordpress` | 2 | WordPress |
 | UI/UX Design | `design` | 5 | Design |
 | Video Production | `video` | 4 | Video |
 | Spreadsheet | `spreadsheet` | 1 | Spreadsheet |
 
-Kartu keenam, **Dokumentasi**, tidak memakai `projectsData`; jumlahnya diambil dari data galeri (`window.Galeri.stats`: 7 album, 533 foto). Total 28 proyek: 13 memiliki `webLink`, 14 memiliki `codeLink`, dan 7 proyek tidak memiliki tautan sama sekali (Chaviet, GEMA, Degame, Website Xiaomi, Noor Compass, DeAnime, Website ETERELSIX); tidak ada proyek yang memakai tautan internal `#...` saat ini.
+Kartu keenam, **Dokumentasi**, tidak memakai `projectsData`; jumlahnya diambil dari data galeri (`window.Galeri.stats`: 7 album, 533 foto). Total 29 proyek: 14 memiliki `webLink`, 15 memiliki `codeLink`, dan 7 proyek tidak memiliki tautan sama sekali (Chaviet, GEMA, Degame, Website Xiaomi, Noor Compass, DeAnime, Website ETERELSIX); tidak ada proyek yang memakai tautan internal `#...` saat ini.
 
 ### Daftar Lengkap Proyek
 
-**Web Development (16 proyek)**
+**Web Development (17 proyek)**
 
 | # | Proyek | Stack | Aplikasi | Tautan |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | Lahat GeoExplorer | HTML, CSS, JavaScript | VSCode | Code: https://github.com/Narzetts/lahat-geoexplorer |
-| 2 | Denachat | PHP, SQL, CSS, JavaScript | VSCode, XAMPP | Live: https://denachat.ct.ws |
-| 3 | DeTim | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/DeTim/ · Code: https://github.com/Narzetts/DeTim |
-| 4 | MABAVERSE | PHP, SQL, CSS, JavaScript | VSCode, XAMPP | Code: https://github.com/Narzetts/MABAVERSE |
-| 5 | ETERELSIX V2 | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/ETERELSIX/ · Code: https://github.com/Narzetts/ETERELSIX |
-| 6 | Website ETERELSIX Lama | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/Website-ETERELSIX-Lama/ · Code: https://github.com/Narzetts/Website-ETERELSIX-Lama |
-| 7 | Neravaz | PHP, SQL, CSS, JavaScript | VSCode, XAMPP | Code: https://github.com/Narzetts/Neravaz |
-| 8 | Devalune | HTML, CSS, JavaScript | VSCode | Live: https://devalune.rf.gd/ · Code: https://github.com/Narzetts/Devalune |
-| 9 | HISABARA | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/HISABARA |
-| 10 | ASFOUR 2026 Website | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Live: https://asfour2026.my.id · Code: https://github.com/Narzetts/ASFOUR-2026/tree/main |
-| 11 | AutoJurnal | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/AutoJurnal/ · Code: https://github.com/Narzetts/AutoJurnal |
-| 12 | School Graduation Announcement System | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/School-Graduation-Announcement-System |
-| 13 | Voting App | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/Modern-Voting-App |
-| 14 | Student Attendance Website | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/Student-Attendance-Website |
-| 15 | ASFOUR 2025 Website | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/Asfour-Survey-Website |
-| 16 | Chaviet | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | — |
+| 1 | DeFramy | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/DeFramy/ · Code: https://github.com/Narzetts/DeFramy |
+| 2 | Lahat GeoExplorer | HTML, CSS, JavaScript | VSCode | Code: https://github.com/Narzetts/lahat-geoexplorer |
+| 3 | Denachat | PHP, SQL, CSS, JavaScript | VSCode, XAMPP | Live: https://denachat.ct.ws |
+| 4 | DeTim | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/DeTim/ · Code: https://github.com/Narzetts/DeTim |
+| 5 | MABAVERSE | PHP, SQL, CSS, JavaScript | VSCode, XAMPP | Code: https://github.com/Narzetts/MABAVERSE |
+| 6 | ETERELSIX V2 | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/ETERELSIX/ · Code: https://github.com/Narzetts/ETERELSIX |
+| 7 | Website ETERELSIX Lama | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/Website-ETERELSIX-Lama/ · Code: https://github.com/Narzetts/Website-ETERELSIX-Lama |
+| 8 | Neravaz | PHP, SQL, CSS, JavaScript | VSCode, XAMPP | Code: https://github.com/Narzetts/Neravaz |
+| 9 | Devalune | HTML, CSS, JavaScript | VSCode | Live: https://devalune.rf.gd/ · Code: https://github.com/Narzetts/Devalune |
+| 10 | HISABARA | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/HISABARA |
+| 11 | ASFOUR 2026 Website | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Live: https://asfour2026.my.id · Code: https://github.com/Narzetts/ASFOUR-2026/tree/main |
+| 12 | AutoJurnal | HTML, CSS, JavaScript | VSCode | Live: https://narzetts.github.io/AutoJurnal/ · Code: https://github.com/Narzetts/AutoJurnal |
+| 13 | School Graduation Announcement System | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/School-Graduation-Announcement-System |
+| 14 | Voting App | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/Modern-Voting-App |
+| 15 | Student Attendance Website | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/Student-Attendance-Website |
+| 16 | ASFOUR 2025 Website | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | Code: https://github.com/Narzetts/Asfour-Survey-Website |
+| 17 | Chaviet | PHP, CSS, JavaScript, MySQL | VSCode, XAMPP | — |
 
 **Spreadsheet (1 proyek)**
 
 | # | Proyek | Stack | Aplikasi | Tautan |
 | :---: | :--- | :--- | :--- | :--- |
-| 17 | RAMADHAN PRODUKTIF 1447 H SMAN 4 LAHAT | — | Google Spreadsheet | Live: https://docs.google.com/spreadsheets/d/1WiiDRHPbBGbBlrs6kUSEaV-Kyz2JVRj4AH2QKLwnuck/edit?usp=sharing |
+| 18 | RAMADHAN PRODUKTIF 1447 H SMAN 4 LAHAT | — | Google Spreadsheet | Live: https://docs.google.com/spreadsheets/d/1WiiDRHPbBGbBlrs6kUSEaV-Kyz2JVRj4AH2QKLwnuck/edit?usp=sharing |
 
 **WordPress Development (2 proyek)**
 
 | # | Proyek | Stack | Aplikasi | Tautan |
 | :---: | :--- | :--- | :--- | :--- |
-| 18 | GEMA | — | Wordpress, XAMPP | — |
-| 19 | Sinyal Perubahan | — | Wordpress, XAMPP | Live: https://sinyalperubahan.rf.gd/ |
+| 19 | GEMA | — | Wordpress, XAMPP | — |
+| 20 | Sinyal Perubahan | — | Wordpress, XAMPP | Live: https://sinyalperubahan.rf.gd/ |
 
 **UI/UX Design (5 proyek)**
 
 | # | Proyek | Stack | Aplikasi | Tautan |
 | :---: | :--- | :--- | :--- | :--- |
-| 20 | Degame | — | Figma | — |
-| 21 | Website Xiaomi | — | Figma | — |
-| 22 | Noor Compass | — | Figma | — |
-| 23 | DeAnime | — | Figma | — (gambar memakai `unavailable-image.webp`) |
-| 24 | Website ETERELSIX | — | Figma | — |
+| 21 | Degame | — | Figma | — |
+| 22 | Website Xiaomi | — | Figma | — |
+| 23 | Noor Compass | — | Figma | — |
+| 24 | DeAnime | — | Figma | — (gambar memakai `unavailable-image.webp`) |
+| 25 | Website ETERELSIX | — | Figma | — |
 
 **Video Production (4 proyek)**
 
 | # | Proyek | Stack | Aplikasi | Tautan |
 | :---: | :--- | :--- | :--- | :--- |
-| 25 | TOXIC Society \|\| P5 Kelas X6 SMA Unggul Negeri 4 Lahat | — | CapCut | Tonton: https://youtu.be/eqyS1ZTGoXc |
-| 26 | Film Pendek - TANOS SMA 2024 - Pantauan : Rumah Sejati yang Penuh Kebersamaan - ARKAMITRA | — | CapCut | Tonton: https://youtu.be/X8WmORzoI9Q |
-| 27 | JEJAK LENSA - FILM PENDEK FLS3N TINGKAT KABUPATEN - SMAN 4 LAHAT | — | CapCut | Tonton: https://www.youtube.com/watch?v=mE51dl9vvKs |
-| 28 | Tenggelamnya Kapal Van Der Wijck \| Sendratasik XII P6 \| SMAN 4 Lahat | — | CapCut | Tonton: https://www.youtube.com/watch?v=Q3CzaAOd0V0 |
+| 26 | TOXIC Society \|\| P5 Kelas X6 SMA Unggul Negeri 4 Lahat | — | CapCut | Tonton: https://youtu.be/eqyS1ZTGoXc |
+| 27 | Film Pendek - TANOS SMA 2024 - Pantauan : Rumah Sejati yang Penuh Kebersamaan - ARKAMITRA | — | CapCut | Tonton: https://youtu.be/X8WmORzoI9Q |
+| 28 | JEJAK LENSA - FILM PENDEK FLS3N TINGKAT KABUPATEN - SMAN 4 LAHAT | — | CapCut | Tonton: https://www.youtube.com/watch?v=mE51dl9vvKs |
+| 29 | Tenggelamnya Kapal Van Der Wijck \| Sendratasik XII P6 \| SMAN 4 Lahat | — | CapCut | Tonton: https://www.youtube.com/watch?v=Q3CzaAOd0V0 |
 
 Catatan:
 
-- Nomor 1–28 di atas mengikuti urutan tampil per kategori (hasil filter `projectsData`, sama dengan urutan kartu di situs). Urutan mentah array `projectsData` di `script.js` berselang-seling antar kategori — misalnya RAMADHAN PRODUKTIF 1447 H SMAN 4 LAHAT adalah objek ke-4 dalam array, sedangkan di tabel ini berada di nomor 17.
+- Nomor 1–29 di atas mengikuti urutan tampil per kategori (hasil filter `projectsData`, sama dengan urutan kartu di situs). Urutan mentah array `projectsData` di `script.js` berselang-seling antar kategori — misalnya RAMADHAN PRODUKTIF 1447 H SMAN 4 LAHAT adalah objek ke-5 dalam array, sedangkan di tabel ini berada di nomor 18.
 - Setiap proyek juga memiliki `shortDesc` dan `fullDesc` sendiri di `script.js`; teks lengkap tidak disalin ke README agar tidak terduplikasi.
 
 ### Struktur Objek Proyek
@@ -631,7 +632,7 @@ Catatan:
 1. Simpan gambar pratinjau (disarankan WebP) di `images/portofolio/`.
 2. Tambahkan objek baru ke `projectsData` di `script.js` (urutan array menentukan urutan tampil).
 3. Gunakan nilai `filter` yang sudah ada (`web`, `wordpress`, `design`, `video`, `spreadsheet`) agar muncul di kartu kategori yang tepat. Proyek dengan `filter: "video"` dan `webLink` otomatis menampilkan tombol **Tonton Sekarang**. `webLink` yang diawali `#` (misalnya `#dokumentasi`) dianggap tautan internal dan tidak membuka tab baru; saat ini tidak ada proyek yang memakai `webLink` internal.
-4. Counter proyek di About dan `data-count` disinkronkan otomatis oleh `script.js` (`projectsData.length`), tetapi angka statis `data-count="28"` di `index.html` sebaiknya ikut diperbarui agar sesuai sebelum JS berjalan.
+4. Counter proyek di About dan `data-count` disinkronkan otomatis oleh `script.js` (`projectsData.length`), tetapi angka statis `data-count="29"` di `index.html` sebaiknya ikut diperbarui agar sesuai sebelum JS berjalan.
 5. Perbarui tabel jumlah proyek di README ini bila perlu.
 
 ---
@@ -640,7 +641,7 @@ Catatan:
 
 ### Halaman Utama
 
-`script.js` adalah satu berkas top-level yang dieksekusi dengan `defer`. Struktur aktualnya: data proyek di baris 1–385 (tanpa komentar bagian), blok `// DOM Elements Cache` (tanpa nomor) berisi objek `elements` (termasuk `categoryCards`, `projectsPanel`, `projectsTitle`, `projectsCount`, `projectsGrid`, `galeriPanel`, `galeriLoading`), lalu 9 bagian bernomor:
+`script.js` adalah satu berkas top-level yang dieksekusi dengan `defer`. Struktur aktualnya: data proyek di baris 1–400 (tanpa komentar bagian), blok `// DOM Elements Cache` (tanpa nomor) berisi objek `elements` (termasuk `categoryCards`, `projectsPanel`, `projectsTitle`, `projectsCount`, `projectsGrid`, `galeriPanel`, `galeriLoading`), lalu 9 bagian bernomor:
 
 1. `// 1. Terminal Typing Effect in Hero` — `typeAnimation()` dengan `typingPhrases` dan `setTimeout` rekursif.
 2. `// 2. Custom Cursor with Event Delegation (Ultra Lightweight & Responsive)` — deteksi `(pointer: fine)`, listener `mousemove` pasif, loop `requestAnimationFrame` (`animateRing()`) untuk ring, delegasi hover.
@@ -726,16 +727,16 @@ Catatan: pintasan lightbox diabaikan saat tombol modifier (`Alt`, `Ctrl`, `Meta`
 
 ## Struktur Folder
 
-Ukuran dibulatkan; total proyek **2.199 berkas, ±1.125,86 MB (≈1,10 GiB)**.
+Ukuran dibulatkan; total proyek **2.200 berkas, ±1.126,03 MB (≈1,10 GiB)**.
 
 ```text
 Narzetts/
 ├── index.html                    # Halaman utama portfolio + UI galeri inline (±51,9 KB)
 ├── style.css                     # Tema, layout halaman utama, kartu kategori, CSS galeri ter-scope (.galeri-app) (±82,8 KB)
-├── script.js                     # Data 28 proyek, routing hash, lazy load galeri, modal (±47,4 KB)
+├── script.js                     # Data 29 proyek, routing hash, lazy load galeri, modal (±47,6 KB)
 ├── site.webmanifest              # Manifest PWA (580 B)
 ├── README.md                     # Dokumentasi ini (±80,1 KB)
-├── images/                       # 48 berkas, ±7,44 MB
+├── images/                       # 49 berkas, ±7,61 MB
 │   ├── favicon.webp              # Favicon modern 1254×1254 RGBA (±141 KB)
 │   ├── favicon.png               # Favicon/Apple touch icon 1254×1254 RGBA (±1,3 MB)
 │   ├── icon-192.png              # Ikon PWA 192×192
@@ -744,8 +745,8 @@ Narzetts/
 │   ├── kategori/                 # 6 thumbnail WebP 1200×675 untuk kartu kategori (±343 KB)
 │   ├── app-icon/                 # 8 berkas: 6 ikon WebP terpakai (vscode, capcut, xampp, figma, canva,
 │   │                             #   google-sheets) + after effect.webp dan capcut.png (tidak direferensikan)
-│   └── portofolio/               # 29 berkas: 28 gambar proyek terpakai (unavailable-image.webp 800×600,
-│                                 #   ss1–ss11.webp, ss13–ss26.webp, ss27.png, ss28.png 1920×1080; tanpa ss12)
+│   └── portofolio/               # 30 berkas: 29 gambar proyek terpakai (unavailable-image.webp 800×600,
+│                                 #   ss1–ss11.webp, ss13–ss26.webp, ss27.png, ss28.png 1920×1080, ss29.webp 1440×900; tanpa ss12)
 │                                 #   + galeri.webp 1280×720 (tidak direferensikan)
 └── galeri/                       # 2.146 berkas, ±1.118,17 MB
     ├── index.html                # Pengalih ke ../index.html#dokumentasi (±1,1 KB)
@@ -776,7 +777,7 @@ Narzetts/
 
 Catatan struktur:
 
-- Total berkas non-galeri: 53 berkas, ±7,69 MB (5 berkas root + 48 berkas `images/`). Total folder `galeri/`: 2.146 berkas, ±1.118,17 MB (13 aset + `index.html` + 4 folder × 533 berkas).
+- Total berkas non-galeri: 54 berkas, ±7,86 MB (5 berkas root + 49 berkas `images/`). Total folder `galeri/`: 2.146 berkas, ±1.118,17 MB (13 aset + `index.html` + 4 folder × 533 berkas).
 - Folder `original/` (foto asli) dan `tools/` dari proyek galeri asli **tidak disertakan**. Field `asli` di `data.js` hanya menyimpan path arsip sebagai metadata.
 - Font `Instrument Serif` dari proyek galeri asli tidak disertakan; hanya `nunito-sans-latin.woff2` yang dibutuhkan untuk frame unduhan.
 - `galeri/data-lokal/` hanya dibutuhkan untuk unduhan saat halaman dibuka lewat `file://`. Untuk publikasi HTTP, folder ini bisa dihapus (menghemat ±588 MB; sisa proyek ±537,85 MB).
@@ -928,15 +929,15 @@ Unggah seluruh isi folder proyek (termasuk struktur `galeri/`) ke hosting statis
 | Bagian | Berkas | Ukuran |
 | :--- | :---: | :---: |
 | Berkas root (`index.html`, `style.css`, `script.js`, `site.webmanifest`, `README.md`) | 5 | ±0,25 MB |
-| `images/` (6 ikon tools terpakai + 2 ikon tidak direferensikan, 6 thumbnail kategori, 29 gambar portofolio) | 48 | ±7,44 MB |
-| **Subtotal non-galeri** | **53** | **±7,69 MB** |
+| `images/` (6 ikon tools terpakai + 2 ikon tidak direferensikan, 6 thumbnail kategori, 30 gambar portofolio) | 49 | ±7,61 MB |
+| **Subtotal non-galeri** | **54** | **±7,86 MB** |
 | `galeri/index.html` + `galeri/assets/` | 14 | ±0,54 MB |
 | `galeri/thumbnail/` | 533 | 12,57 MB |
 | `galeri/web/` | 533 | 76,07 MB |
 | `galeri/unduh/` | 533 | 440,98 MB |
 | `galeri/data-lokal/` | 533 | 588,02 MB |
 | **Subtotal galeri** | **2.146** | **±1.118,17 MB** |
-| **Total proyek** | **2.199** | **±1.125,86 MB (≈1,10 GiB)** |
+| **Total proyek** | **2.200** | **±1.126,03 MB (≈1,10 GiB)** |
 
 Catatan pengelolaan:
 

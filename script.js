@@ -2,6 +2,21 @@ const projectsData = [
         {
           filter: "web",
           category: "Web Development",
+          image: "images/portofolio/ss29.webp",
+          title: "DeFramy",
+          shortDesc:
+            "Aplikasi web statis untuk membingkai foto dengan motif songket, menambahkan filter dan penyesuaian warna, memotong dan memutar foto, lalu menampilkan data kamera dari EXIF di bagian bawah bingkai. Seluruh proses berjalan di browser; foto tidak diunggah ke server.",
+          fullDesc:
+            "DeFramy adalah aplikasi web statis untuk membingkai foto dengan motif songket, menambahkan filter dan penyesuaian warna, memotong dan memutar foto, serta menampilkan data kamera dari EXIF di bagian bawah bingkai. Tersedia bingkai Songket, Putih, dan Hitam; filter Asli, Mono, Sepia, Senja, Sejuk, dan Pudar; rasio potong asli, 1:1, 4:5, dan 9:16; tiga motif songket dengan benang emas atau perak; logo kamera otomatis maupun manual; nama fotografer; ekspor JPG/PNG, unduh banyak foto sebagai ZIP, dan berbagi lewat Web Share API. Seluruh proses berjalan di browser; foto tidak diunggah ke server.",
+          languages: ["HTML", "CSS", "JavaScript"],
+          apps: ["VSCode"],
+          webLink: "https://narzetts.github.io/DeFramy/",
+          codeLink: "https://github.com/Narzetts/DeFramy",
+          badge: "Web Dev",
+        },
+        {
+          filter: "web",
+          category: "Web Development",
           image: "images/portofolio/ss28.png",
           title: "Lahat GeoExplorer",
           shortDesc:
