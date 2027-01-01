@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Narzetts — Dennis Naufal Orlando | Portfolio</title>
+    <meta name="description" content="Portfolio resmi Dennis Naufal Orlando (Narzetts) — Web Developer, UI Designer, dan Video Editor. Menampilkan karya website, desain antarmuka, dan produksi video." />
+    <meta name="author" content="Dennis Naufal Orlando" />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Narzetts — Dennis Naufal Orlando | Portfolio" />
+    <meta property="og:description" content="Portfolio resmi Dennis Naufal Orlando (Narzetts) — Web Developer, UI Designer, dan Video Editor. Menampilkan karya website, desain antarmuka, dan produksi video." />
+    <meta property="og:image" content="images/foto.webp" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Narzetts — Dennis Naufal Orlando | Portfolio" />
+    <meta name="twitter:description" content="Portfolio resmi Dennis Naufal Orlando (Narzetts) — Web Developer, UI Designer, dan Video Editor." />
+    <meta name="twitter:image" content="images/foto.webp" />
+
+    <!-- PWA & Mobile Web App Meta -->
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Narzetts" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/webp" href="images/favicon.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png" />
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="images/favicon.png" />
+
+    <!-- Preconnect & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Main Script -->
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div id="page">
+    <a href="#main" class="skip-link">Langsung ke konten</a>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Page Boot Loader -->
+    <div class="loader" id="loader">
+      <div class="loader-logo">NARZETTS</div>
+      <div class="loader-sub">SYSTEM BOOTING...</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="navbar" id="navbar">
+      <div class="container">
+        <a href="#hero" class="nav-logo">NARZETTS</a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#about">About</a>
+          <a href="#resume">Resume</a>
+          <a href="#skills">Skills</a>
+          <a href="#tools">Tools</a>
+          <a href="#projects">Projects</a>
+          <a href="#dokumentasi">Gallery</a>
+          <a href="#contact" class="nav-cta">Contact</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Buka Menu Navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <nav>
+        <a href="#about">About</a>
+        <a href="#resume">Resume</a>
+        <a href="#skills">Skills</a>
+        <a href="#tools">Tools</a>
+        <a href="#projects">Projects</a>
+        <a href="#dokumentasi">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <main id="main" tabindex="-1">
+    <section class="hero" id="hero">
+      <div class="hero-bg"><div class="hero-grid-overlay"></div></div>
+      <div class="hero-corner-mark tl"></div>
+      <div class="hero-corner-mark tr"></div>
+      <div class="hero-corner-mark bl"></div>
+      <div class="hero-corner-mark br"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-name">Narzetts</h1>
+          <p class="hero-username">
+            <a href="https://github.com/narzetts" target="_blank" rel="noopener noreferrer">Dennis Naufal Orlando</a>
+          </p>
+          <p class="hero-typing">
+            &gt; <span class="typed-text" id="typedText">Web Developer</span><span class="cursor-blink"></span>
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              Contact Me
+            </a>
+            <a href="#dokumentasi" class="btn btn-outline">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              Galeri Foto
+            </a>
+            <a href="https://github.com/narzetts" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              View GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image reveal">
+            <img src="images/foto.webp" alt="Dennis Naufal Orlando" loading="lazy" decoding="async" />
+          </div>
+          <div class="reveal reveal-delay-2">
+            <span class="section-label">About Me</span>
+            <h2 class="section-title">Membangun Pengalaman Digital yang Bermakna</h2>
+            <div class="about-text">
+              <p>Saya Dennis Naufal Orlando, seorang mahasiswa yang memiliki passion mendalam di bidang teknologi dan kreativitas digital.</p>
+              <p>Dengan keahlian utama di bidang pengembangan website dan editing video, saya selalu berusaha menggabungkan aspek teknis dan kreatif dalam setiap proyek.</p>
+              <p>Saat ini saya aktif belajar dan bereksperimen dengan berbagai teknologi baru untuk memperluas kemampuan saya.</p>
+            </div>
+            <div class="about-stats">
+              <div class="stat-card">
+                <div class="stat-number" data-count="28" id="statProjectsCount">0</div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" data-count="4">0</div>
+                <div class="stat-label">Languages</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" data-count="6">0</div>
+                <div class="stat-label">Tools</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Resume</span>
+          <h2 class="section-title">Riwayat Pendidikan &amp; Organisasi</h2>
+        </div>
+        <div class="resume-wrapper reveal reveal-delay-1" style="margin-top: 40px;">
+          <div>
+            <h3 class="resume-subsection-title">Pendidikan</h3>
+            <div class="resume-list">
+              <div class="resume-item">
+                <div class="resume-item-title">SMAN 4 Lahat</div>
+                <div class="resume-item-role">Kurikulum Merdeka - Jurusan Umum</div>
+                <div class="resume-item-date">Juli 2023 - Mei 2026</div>
+              </div>
+               <div class="resume-item">
+                <div class="resume-item-title">Politeknik Negeri Sriwijaya</div>
+                <div class="resume-item-role">Jurusan Akuntansi - D4 Akuntansi Sektor Publik</div>
+                <div class="resume-item-date">September 2026 - Sekarang</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="resume-subsection-title">Pengalaman Organisasi</h3>
+            <div class="resume-list">
+              <div class="resume-item">
+                <div class="resume-item-title">AETHER 2026</div>
+                <div class="resume-item-role">Ketua Divisi Medinfo</div>
+                <div class="resume-item-date">November 2026 - Sekarang</div>
+              </div>
+              <div class="resume-item">
+                <div class="resume-item-title">DKM SMAN 4 Lahat</div>
+                <div class="resume-item-role">Wakil Ketua Seksi Bidang Dokumentasi</div>
+                <div class="resume-item-date">Februari 2025 - Maret 2026</div>
+              </div>
+              <div class="resume-item">
+                <div class="resume-item-title">MPK SMAN 4 Lahat</div>
+                <div class="resume-item-role">Anggota Seksi Bidang Multimedia</div>
+                <div class="resume-item-date">September 2024 - September 2025</div>
+              </div>
+              <div class="resume-item">
+                <div class="resume-item-title">Pelajar Penggerak Merah Putih</div>
+                <div class="resume-item-role">Anggota Angkatan 1</div>
+                <div class="resume-item-date">November 2024 - Desember 2024</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="resume-subsection-title">Prestasi</h3>
+            <div class="achievement-list">
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Medali Emas</strong> – OLIMFEST 2026 (Kompetisi Akuntansi Tingkat Nasional SMA)</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Medali Perak</strong> – SOCIONOMIX 2025 (Ekonomi Tingkat Nasional SMA)</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Juara 1</strong> – Lomba Cerdas Cermat Hari Anti Korupsi Sedunia 2025 Tingkat Kabupaten</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Juara 2</strong> – FLS3N 2025 Cabang Film Pendek Tingkat Kabupaten</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Peraih Medali Perak</strong> – Academy Science E-Olympic 2024 Bidang Ekonomi Tingkat Nasional SMA</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Peraih Medali Emas</strong> – National Heroes Competition 2024 Bidang Ekonomi Tingkat Nasional SMA</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Peraih Medali Emas</strong> – Olimpiade Sumpah Pemuda Indonesia (OSPI) 2024 Bidang Informatika Tingkat Nasional</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Peraih Medali Emas</strong> – Olimpiade Akademik Nasional Kesaktian Pancasila 2024 Bidang Ekonomi Tingkat Nasional SMA</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Peraih Medali Emas</strong> – Indonesian Youth Science Competition 2024 Bidang Informatika Tingkat Nasional SMA</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Peraih Medali Emas</strong> – Science &amp; Health Olympiad 2024 Bidang Informatika Tingkat Nasional SMA</span>
+              </div>
+              <div class="achievement-item">
+                <div class="achievement-badge">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <span class="achievement-text"><strong>Peraih Medali Emas</strong> – Olimpiade Siswa Indonesia (OSI) "Sumpah Pemuda 2023" Bidang Informatika Tingkat Nasional SMA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Skills</span>
+          <h2 class="section-title">Keahlian Teknis</h2>
+        </div>
+        <div class="skills-wrapper reveal reveal-delay-1" style="margin-top: 40px;">
+          <div class="skill-group">
+            <h3>
+              <span class="icon" style="background: var(--primary-dim); color: var(--primary)">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+              Programming
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Javascript</span>
+              <span class="skill-tag">PHP</span>
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">Python</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>
+              <span class="icon" style="background: var(--accent-dim); color: var(--accent)">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </span>
+              Expertise
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Membuat Website</span>
+              <span class="skill-tag">WordPress</span>
+              <span class="skill-tag">Editing Video</span>
+              <span class="skill-tag">UI/UX Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="reveal" style="text-align: center; margin-bottom: 60px">
+          <span class="section-label" style="justify-content: center">Tools</span>
+          <h2 class="section-title" style="margin-left: auto; margin-right: auto">Tools yang Saya Gunakan</h2>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-card reveal reveal-delay-1">
+            <div class="tool-icon">
+              <img src="images/app-icon/vscode.webp" alt="VSCode" width="40" height="40" loading="lazy" decoding="async" />
+            </div>
+            <span class="tool-name">VSCode</span>
+          </div>
+          <div class="tool-card reveal reveal-delay-2">
+            <div class="tool-icon">
+              <img src="images/app-icon/capcut.webp" alt="CapCut" width="40" height="40" loading="lazy" decoding="async" />
+            </div>
+            <span class="tool-name">CapCut</span>
+          </div>
+          <div class="tool-card reveal reveal-delay-3">
+            <div class="tool-icon">
+              <img src="images/app-icon/xampp.webp" alt="XAMPP" width="40" height="40" loading="lazy" decoding="async" />
+            </div>
+            <span class="tool-name">XAMPP</span>
+          </div>
+          <div class="tool-card reveal reveal-delay-4">
+            <div class="tool-icon">
+              <img src="images/app-icon/figma.webp" alt="Figma" width="40" height="40" loading="lazy" decoding="async" />
+            </div>
+            <span class="tool-name">Figma</span>
+          </div>
+          <div class="tool-card reveal reveal-delay-4">
+            <div class="tool-icon">
+              <img src="images/app-icon/canva.webp" alt="Canva" width="40" height="40" loading="lazy" decoding="async" />
+            </div>
+            <span class="tool-name">Canva</span>
+          </div>
+          <div class="tool-card reveal reveal-delay-4">
+            <div class="tool-icon">
+              <img src="images/app-icon/google-sheets.webp" alt="Google Spreadsheet" width="40" height="40" loading="lazy" decoding="async" />
+            </div>
+            <span class="tool-name">Google Spreadsheet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Projects</span>
+          <h2 class="section-title">Karya Terpilih</h2>
+        </div>
+        <div class="category-picker__head reveal">
+          <h3 class="category-picker__title" id="categoryPickerTitle">Pilih Kategori Portofolio</h3>
+          <span class="category-picker__rule" aria-hidden="true"></span>
+        </div>
+        <div class="category-grid reveal" role="group" aria-labelledby="categoryPickerTitle">
+          <button type="button" class="category-card category-card--web" data-category="web" aria-pressed="true" aria-controls="projectsPanel">
+            <span class="category-card__media category-card__media--4">
+              <span class="category-card__thumb">
+                <img src="images/kategori/web-dev.webp" alt="Pratinjau antarmuka web MABAVERSE" width="1200" height="675" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="images/portofolio/ss27.png" alt="Pratinjau aplikasi web chat Denachat" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="images/portofolio/ss26.webp" alt="Pratinjau aplikasi web DeTim" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="images/portofolio/ss23.webp" alt="Pratinjau website ETERELSIX V2" loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span class="category-card__bar">
+              <span class="category-card__name">Web Dev</span>
+              <span class="category-card__count" data-count-for="web">16 proyek</span>
+            </span>
+          </button>
+          <button type="button" class="category-card category-card--dokumentasi" data-category="dokumentasi" aria-pressed="false" aria-controls="galeriPanel">
+            <span class="category-card__media category-card__media--3">
+              <span class="category-card__thumb">
+                <img src="images/kategori/dokumentasi.webp" alt="Tiga peserta berfoto di depan spanduk kegiatan Family Gathering" width="1200" height="675" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="galeri/thumbnail/KLP-261210-065.webp" alt="Foto kelas 1APC seragam hitam putih" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="galeri/thumbnail/KLP-261219-071.webp" alt="Dokumentasi kegiatan Makrab kelas 1APC" loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span class="category-card__bar">
+              <span class="category-card__name">Dokumentasi</span>
+              <span class="category-card__count" data-count-for="dokumentasi">7 album · 541 foto</span>
+            </span>
+          </button>
+          <button type="button" class="category-card category-card--design" data-category="design" aria-pressed="false" aria-controls="projectsPanel">
+            <span class="category-card__media category-card__media--3">
+              <span class="category-card__thumb">
+                <img src="images/kategori/design.webp" alt="Pratinjau desain antarmuka gelap DEGAME" width="1200" height="675" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="images/portofolio/ss10.webp" alt="Pratinjau desain website Xiaomi 13 Ultra" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="images/portofolio/ss11.webp" alt="Pratinjau desain aplikasi Noor Compass" loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span class="category-card__bar">
+              <span class="category-card__name">Design</span>
+              <span class="category-card__count" data-count-for="design">5 proyek</span>
+            </span>
+          </button>
+          <button type="button" class="category-card category-card--video" data-category="video" aria-pressed="false" aria-controls="projectsPanel">
+            <span class="category-card__media category-card__media--3">
+              <span class="category-card__thumb">
+                <img src="images/kategori/video.webp" alt="Poster film pendek Jejak Lensa karya SMAN 4 Lahat" width="1200" height="675" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="images/portofolio/ss14.webp" alt="Cuplikan drama P5 TOXIC Society" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="images/portofolio/ss15.webp" alt="Cuplikan film pendek Pantauan" loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span class="category-card__bar">
+              <span class="category-card__name">Video</span>
+              <span class="category-card__count" data-count-for="video">4 proyek</span>
+            </span>
+          </button>
+          <button type="button" class="category-card category-card--wordpress" data-category="wordpress" aria-pressed="false" aria-controls="projectsPanel">
+            <span class="category-card__media category-card__media--2">
+              <span class="category-card__thumb">
+                <img src="images/kategori/wordpress.webp" alt="Pratinjau situs WordPress GEMA" width="1200" height="675" loading="lazy" decoding="async" />
+              </span>
+              <span class="category-card__thumb">
+                <img src="images/portofolio/ss8.webp" alt="Pratinjau situs WordPress Sinyal Perubahan" loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span class="category-card__bar">
+              <span class="category-card__name">WordPress</span>
+              <span class="category-card__count" data-count-for="wordpress">2 proyek</span>
+            </span>
+          </button>
+          <button type="button" class="category-card category-card--spreadsheet" data-category="spreadsheet" aria-pressed="false" aria-controls="projectsPanel">
+            <span class="category-card__media category-card__media--1">
+              <span class="category-card__thumb">
+                <img src="images/kategori/spreadsheet.webp" alt="Pratinjau dasbor spreadsheet Ramadhan Produktif" width="1200" height="675" loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span class="category-card__bar">
+              <span class="category-card__name">Spreadsheet</span>
+              <span class="category-card__count" data-count-for="spreadsheet">1 proyek</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="projects-panel" id="projectsPanel" aria-labelledby="projectsTitle">
+          <div class="projects-head">
+            <div>
+              <p class="projects-head__eyebrow">Koleksi Proyek</p>
+              <h3 class="projects-head__title" id="projectsTitle">Web Development</h3>
+            </div>
+            <p class="projects-head__count" id="projectsCount" role="status" aria-live="polite">16 proyek</p>
+          </div>
+          <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+
+        <div class="galeri-app galeri-inline" id="galeriPanel" hidden>
+          <section class="galeri-section" id="album" aria-labelledby="albumTitle">
+            <div class="section__head">
+              <div>
+                <p class="eyebrow">Koleksi Foto</p>
+                <h2 id="albumTitle">Album kegiatan</h2>
+              </div>
+              <div class="section__tools">
+                <label class="search" for="cari">
+                  <svg class="search__ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <input type="search" id="cari" placeholder="Cari kegiatan atau bulan" autocomplete="off" spellcheck="false">
+                  <button class="search__clear" type="button" id="cariClear" aria-label="Hapus pencarian album" hidden>×</button>
+                </label>
+                <p class="resultinfo" id="albumResult" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+            <p class="galeri-loading" id="galeriLoading" role="status">Memuat galeri…</p>
+            <div class="albums" id="albums"></div>
+            <div class="empty" id="kosong" hidden>
+              <p>Tidak ada kegiatan yang cocok. Coba nama atau bulan lain.</p>
+              <button class="btn btn--line" type="button" id="resetCari">Hapus pencarian</button>
+            </div>
+          </section>
+        </div>
+
+        <noscript>
+          <p class="noscript-note">
+            Aktifkan JavaScript untuk melihat galeri proyek dan foto, atau buka
+            <a href="https://github.com/narzetts">GitHub saya</a>.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="contact-left-inner">
+              <span class="section-label">Contact</span>
+              <h2 class="section-title">Mari Bekerja Sama</h2>
+              <p class="section-desc">
+                Tertarik untuk berkolaborasi? Hubungi saya melalui informasi di bawah.
+              </p>
+              <div class="contact-list">
+                <a href="mailto:narzetts@gmail.com" class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </div>
+                  <div class="contact-item-text">
+                    <span class="contact-item-label">Email</span>
+                    <span class="contact-item-value">narzetts@gmail.com</span>
+                  </div>
+                </a>
+                <a href="https://instagram.com/dennaufal1" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                  </div>
+                  <div class="contact-item-text">
+                    <span class="contact-item-label">Instagram</span>
+                    <span class="contact-item-value">@dennaufal1</span>
+                  </div>
+                </a>
+                <a href="https://github.com/narzetts" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                  </div>
+                  <div class="contact-item-text">
+                    <span class="contact-item-label">GitHub</span>
+                    <span class="contact-item-value">github.com/narzetts</span>
+                  </div>
+                </a>
+                <a href="https://www.linkedin.com/in/dennis-naufal-orlando-2a2a363a7/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                  </div>
+                  <div class="contact-item-text">
+                    <span class="contact-item-label">LinkedIn</span>
+                    <span class="contact-item-value">Dennis Naufal Orlando</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#hero" class="footer-logo">NARZETTS</a>
+            <p class="footer-tagline">
+              Web Developer, UI Designer &amp; Video Editor. Membangun karya digital modern, cepat, dan berestetika tinggi.
+            </p>
+          </div>
+          <div class="footer-nav">
+            <h4 class="footer-heading">Navigasi</h4>
+            <div class="footer-nav-links">
+              <a href="#about">About</a>
+              <a href="#resume">Resume</a>
+              <a href="#skills">Skills</a>
+              <a href="#tools">Tools</a>
+              <a href="#projects">Projects</a>
+              <a href="#dokumentasi">Gallery</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </div>
+          <div class="footer-social-wrap">
+            <h4 class="footer-heading">Terhubung</h4>
+            <div class="footer-social-list">
+              <a href="mailto:narzetts@gmail.com" class="footer-social-btn email" aria-label="Email" title="narzetts@gmail.com">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span>Email</span>
+              </a>
+              <a href="https://instagram.com/dennaufal1" target="_blank" rel="noopener noreferrer" class="footer-social-btn instagram" aria-label="Instagram" title="@dennaufal1">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+              <a href="https://github.com/narzetts" target="_blank" rel="noopener noreferrer" class="footer-social-btn github" aria-label="GitHub" title="github.com/narzetts">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/dennis-naufal-orlando-2a2a363a7/" target="_blank" rel="noopener noreferrer" class="footer-social-btn linkedin" aria-label="LinkedIn" title="Dennis Naufal Orlando">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">&copy; 2026 Dennis Naufal Orlando (Narzetts). All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
+
+    <!-- Modal Overlay & Popup for Projects -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalTitle">PROJECT_</h3>
+          <button class="modal-close" id="modalCloseBtn" aria-label="Tutup modal">X</button>
+        </div>
+        <div class="modal-preview">
+          <img id="modalImage" src="" alt="Project Preview" loading="lazy" decoding="async" />
+        </div>
+        <div class="modal-body">
+          <div class="modal-category" id="modalCategory"></div>
+          <h4 id="modalHeading"></h4>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-details">
+            <div class="modal-detail-row" id="modalLangRow">
+              <div class="modal-detail-icon">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <div>
+                <div class="modal-detail-label">Stack Teknologi</div>
+                <div class="modal-detail-tags" id="modalLanguages"></div>
+              </div>
+            </div>
+            <div class="modal-detail-row">
+              <div class="modal-detail-icon">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <div>
+                <div class="modal-detail-label">Aplikasi</div>
+                <div class="modal-detail-tags" id="modalApplications"></div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-actions" id="modalActions"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <!-- end #page -->
+
+    <!-- Galeri Foto: overlay di luar #page agar tetap aktif saat konten utama di-inert -->
+    <div class="galeri-app" id="galeriOverlays">
+      <!-- Lembar album -->
+      <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" inert>
+        <div class="sheet__topbar">
+          <button class="backbtn" id="sheetClose" type="button">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Semua album</span>
+          </button>
+          <p class="sheet__crumb" id="sheetCrumb"></p>
+          <p class="sheet__count" id="sheetCount"></p>
+        </div>
+
+        <div class="sheet__scroll" id="sheetScroll">
+          <div class="sheet__inner">
+            <header class="albumhead">
+              <p class="eyebrow" id="sheetDate"></p>
+              <h2 id="sheetTitle"></h2>
+              <p class="albumhead__desc" id="sheetDesc"></p>
+              <ul class="albumhead__stats" id="sheetStats"></ul>
+            </header>
+          </div>
+
+          <div class="toolbar" id="toolbar">
+            <div class="sheet__inner toolbar__inner">
+              <div class="toolbar__row">
+                <div class="tabs" id="tabs" role="group" aria-label="Saring jenis foto"></div>
+                <div class="toolbar__acts">
+                  <div class="dl" id="albumZipWrap">
+                    <button class="btn btn--line btn--sm" id="albumZipBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="albumZipMenu">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span>Unduh album</span>
+                      <svg class="chev" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="menu" id="albumZipMenu" role="menu" aria-labelledby="albumZipBtn" hidden>
+                      <button type="button" role="menuitem" data-fr="1">ZIP dengan frame</button>
+                      <button type="button" role="menuitem" data-fr="0">ZIP tanpa frame</button>
+                    </div>
+                  </div>
+                  <span class="toolbar__sep" aria-hidden="true"></span>
+                  <button class="btn btn--ink btn--sm" id="pilihBtn" type="button">Pilih</button>
+                  <button class="btn btn--line btn--sm" id="pilihSemua" type="button" hidden>Pilih semua</button>
+                  <button class="btn btn--ghost btn--sm" id="batalBtn" type="button" hidden>Batal</button>
+                </div>
+              </div>
+              <div class="toolbar__row toolbar__row--sub">
+                <label class="search search--sm" for="cariAlbum">
+                  <svg class="search__ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <input type="search" id="cariAlbum" placeholder="Cari kode, kamera, atau keterangan" autocomplete="off" spellcheck="false">
+                  <button class="search__clear" type="button" id="cariAlbumClear" aria-label="Hapus pencarian di album ini" hidden>×</button>
+                </label>
+                <p class="resultinfo" id="resultInfo" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet__inner sheet__body">
+            <div id="groups" class="groups"></div>
+          </div>
+        </div>
+
+        <div class="selbar" id="selBar" role="region" aria-label="Unduh foto terpilih" hidden>
+          <div class="sheet__inner selbar__inner">
+            <div class="selbar__row">
+              <p class="selcount" id="selCount">0 foto dipilih</p>
+              <div class="seg" role="radiogroup" aria-label="Bingkai foto">
+                <label><input type="radio" name="selFrame" value="frame" checked><span>Dengan frame</span></label>
+                <label><input type="radio" name="selFrame" value="none"><span>Tanpa frame</span></label>
+              </div>
+              <button class="btn btn--ink" id="selUnduh" type="button" disabled>Unduh</button>
+            </div>
+            <p class="selmsg" id="selMsg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pratinjau foto -->
+      <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbAlbum" aria-describedby="lbDetail" inert>
+        <div class="lb__top">
+          <div class="lb__id">
+            <p class="lb__album" id="lbAlbum"></p>
+            <p class="lb__meta"><span id="pos"></span><span class="lb__dot" aria-hidden="true">·</span><span id="lbType"></span></p>
+          </div>
+          <div class="lb__tools">
+            <div class="zoomer" role="group" aria-label="Perbesaran foto">
+              <button class="iconbtn iconbtn--dark" id="zoomOut" type="button" aria-label="Perkecil" disabled>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+              <span class="zoomer__val" id="zoomVal">100%</span>
+              <button class="iconbtn iconbtn--dark" id="zoomIn" type="button" aria-label="Perbesar">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+              <button class="iconbtn iconbtn--dark iconbtn--text" id="zoomReset" type="button" aria-label="Kembalikan ke ukuran pas" disabled>1:1</button>
+            </div>
+            <div class="dl" id="dlWrap">
+              <button class="btn btn--paper btn--sm" id="dlBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dlMenu">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Unduh</span>
+                <svg class="chev" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="menu menu--dark" id="dlMenu" role="menu" aria-labelledby="dlBtn" hidden>
+                <button type="button" role="menuitem" data-fr="1">Dengan frame</button>
+                <button type="button" role="menuitem" data-fr="0">Tanpa frame</button>
+              </div>
+            </div>
+            <button class="iconbtn iconbtn--dark" id="closeLb" type="button" aria-label="Tutup pratinjau">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="lb__stage" id="stage">
+          <div class="lb__viewport" id="viewport">
+            <div class="fr lb__card" id="lbCard">
+              <div class="ph lb__ph" id="lbPh">
+                <img class="lb__preview" id="lbPreview" alt="" aria-hidden="true" draggable="false">
+                <img class="lb__img" id="lbImg" alt="" draggable="false">
+                <p class="lb__loaderr" id="lbLoaderr" hidden>Foto tidak dapat dimuat.</p>
+              </div>
+              <div class="lb__info" id="lbInfo"></div>
+            </div>
+          </div>
+          <button class="lb__nav lb__nav--prev" id="prev" type="button" aria-label="Foto sebelumnya">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="lb__nav lb__nav--next" id="next" type="button" aria-label="Foto berikutnya">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="lb__caption">
+          <p class="lb__detail" id="lbDetail"></p>
+        </div>
+      </div>
+
+      <!-- Progres unduhan -->
+      <div class="taskbar" id="taskbar" role="region" aria-label="Progres unduhan" hidden>
+        <div class="taskbar__main">
+          <p class="taskbar__text" id="taskText" role="status" aria-live="polite"></p>
+          <progress id="taskProgress" max="100" value="0"></progress>
+        </div>
+        <span class="taskbar__pct" id="taskPct" aria-hidden="true">0%</span>
+        <button class="btn btn--line btn--sm" id="taskCancel" type="button">Batalkan</button>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </body>
+</html>
