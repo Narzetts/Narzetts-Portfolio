@@ -1,6 +1,6 @@
 # Narzetts Portfolio — Dennis Naufal Orlando
 
-Website portfolio pribadi milik **Dennis Naufal Orlando (Narzetts)** yang berisi profil, riwayat pendidikan dan organisasi, prestasi, keahlian, tools, dokumentasi **29 proyek**, kontak, serta **Galeri Foto** berisi **7 album dan 533 foto** yang tampil inline di section Projects.
+Website portfolio pribadi milik **Dennis Naufal Orlando (Narzetts)** yang berisi profil, riwayat pendidikan dan organisasi, prestasi, keahlian, tools, dokumentasi **28 proyek**, kontak, serta **Galeri Foto** berisi **7 album dan 533 foto** yang tampil inline di section Projects.
 
 Seluruh situs dibangun dengan **HTML5, CSS3, dan JavaScript vanilla** (tanpa framework, tanpa build tool, tanpa backend) dan dapat dijalankan langsung dari browser maupun dari web server statis.
 
@@ -10,12 +10,12 @@ Seluruh situs dibangun dengan **HTML5, CSS3, dan JavaScript vanilla** (tanpa fra
 | Peran | Web Developer, UI Designer, Video Editor |
 | Halaman utama | `index.html` — portfolio satu halaman dengan 6 kartu kategori (termasuk Dokumentasi inline) |
 | Halaman galeri lama | `galeri/index.html` — pengalih ke `../index.html#dokumentasi` |
-| Jumlah proyek | 29 proyek dalam 5 kategori |
+| Jumlah proyek | 28 proyek dalam 5 kategori |
 | Jumlah album | 7 album, 533 foto (180 individu, 353 kelompok) |
 | Teknologi | HTML5, CSS3, JavaScript ES6+ |
 | Pihak ketiga | Google Fonts (Space Grotesk, Space Mono), JSZip (vendor lokal), font Nunito Sans (lokal) |
 | Bahasa antarmuka | Indonesia |
-| Tema | Neo-Brutalist Cyberpunk: hitam, lime `#ccff00`, pink `#ff3366`, cyan `#00d4ff` |
+| Tema | Gelap: Neo-Brutalist Cyberpunk hitam, lime `#ccff00`, pink `#ff3366`, cyan `#00d4ff`; Terang: `#f4f4ec`, `#4f6b00`, `#d11a45`, `#006d87`; dapat diganti lewat tombol di navbar |
 
 ---
 
@@ -71,24 +71,26 @@ Kontak yang sama tampil di section Contact halaman utama, tombol sosial footer, 
 
 ### Palet Warna
 
-Token warna halaman utama didefinisikan di `:root` pada `style.css`; panel galeri inline memakai nama variabel berbeda yang didefinisikan pada `.galeri-app` di `style.css` (berkas `galeri/assets/css/style.css` tetap disimpan sebagai aset lama, tetapi tidak lagi dimuat oleh `index.html`).
+Token warna halaman utama didefinisikan di `:root` pada `style.css`; panel galeri inline memakai nama variabel berbeda yang didefinisikan pada `.galeri-app` di `style.css` (berkas `galeri/assets/css/style.css` tetap disimpan sebagai aset lama, tetapi tidak lagi dimuat oleh `index.html`). Nilai di bawah adalah tema gelap (bawaan); tema terang meng-override token yang sama lewat `html[data-theme="light"]` pada `:root` dan `.galeri-app`.
 
-| Peran | Variabel halaman utama | Variabel galeri | Nilai |
-| :--- | :--- | :--- | :--- |
-| Latar utama | `--bg-primary` | `--bg` | `#000000` |
-| Permukaan 1 | `--bg-surface` | `--surface` | `#0d0d0d` |
-| Permukaan 2 | `--bg-surface-2` | `--surface-2` | `#141414` |
-| Permukaan 3 | `--bg-surface-3` | `--surface-3` | `#1c1c1c` |
-| Aksen utama (lime) | `--primary` | `--primary` | `#ccff00` |
-| Aksen sekunder (pink) | `--accent` | `--accent` | `#ff3366` |
-| Aksen tersier (cyan) | `--secondary` | `--secondary` | `#00d4ff` |
-| Teks utama | `--text-primary` | `--text` | `#ffffff` |
-| Teks sekunder | `--text-secondary` | `--text-2` | `#b0b0b0` |
-| Teks tersier | `--text-tertiary` | `--text-3` | `#8f8f8f` |
-| Border redup | `--text-muted` | `--muted` | `#444444` |
-| Garis kartu | — | `--line` | `#2a2a2a` |
+| Peran | Variabel halaman utama | Variabel galeri | Gelap | Terang |
+| :--- | :--- | :--- | :--- | :--- |
+| Latar utama | `--bg-primary` | `--bg` | `#000000` | `#f4f4ec` |
+| Permukaan 1 | `--bg-surface` | `--surface` | `#0d0d0d` | `#ffffff` |
+| Permukaan 2 | `--bg-surface-2` | `--surface-2` | `#141414` | `#e9e9df` |
+| Permukaan 3 | `--bg-surface-3` | `--surface-3` | `#1c1c1c` | `#dcdcd0` |
+| Aksen utama (lime) | `--primary` | `--primary` | `#ccff00` | `#4f6b00` |
+| Aksen sekunder (pink) | `--accent` | `--accent` | `#ff3366` | `#d11a45` |
+| Aksen tersier (cyan) | `--secondary` | `--secondary` | `#00d4ff` | `#006d87` |
+| Teks utama | `--text-primary` | `--text` | `#ffffff` | `#12120f` |
+| Teks sekunder | `--text-secondary` | `--text-2` | `#b0b0b0` | `#3f3f38` |
+| Teks tersier | `--text-tertiary` | `--text-3` | `#8f8f8f` | `#5f5f55` |
+| Border redup | `--text-muted` | `--muted` | `#444444` | `#8f8f83` |
+| Garis kartu | — | `--line` | `#2a2a2a` | `#c9c9bc` |
 
-Masing-masing aksen memiliki varian transparan `12%` (`--primary-dim`, `--accent-dim`, `--secondary-dim`) untuk latar ikon dan badge. Variabel lain di halaman utama: `--border-w: 3px`, `--shadow: 6px 6px 0 var(--primary)`, `--shadow-accent: 6px 6px 0 var(--accent)`, `--container: 1140px`, `--section-spacing: 100px`, `--transition: .3s cubic-bezier(.25,.46,.45,.94)`. Panel `.galeri-app` memakai `--border: 3px`, `--maxw: 1240px`, `--gutter: clamp(16px, 4vw, 40px)`, dan `--ease`.
+Masing-masing aksen memiliki varian transparan `12%` (`--primary-dim`, `--accent-dim`, `--secondary-dim`) untuk latar ikon dan badge di kedua tema. Elemen dengan warna hardcoded juga disesuaikan pada mode terang: latar `.navbar.scrolled`, backdrop `.mobile-menu`, gradien/grid hero, angka kartu kategori aktif, `.project-image-preview-icon`, `.modal-preview`, taskbar/segmen/toast galeri, serta tombol navigasi lightbox. `html` memakai `color-scheme: dark` dan berubah menjadi `light` saat `data-theme="light"`.
+
+Variabel lain di halaman utama: `--border-w: 3px`, `--shadow: 6px 6px 0 var(--primary)`, `--shadow-accent: 6px 6px 0 var(--accent)`, `--container: 1140px`, `--section-spacing: 100px`, `--transition: .3s cubic-bezier(.25,.46,.45,.94)`, `--ease-spring: cubic-bezier(.34,1.56,.64,1)`, dan `--spotlight-color: rgba(204,255,0,.18)` (terang: `rgba(79,107,0,.15)`). Panel `.galeri-app` memakai `--border: 3px`, `--maxw: 1240px`, `--gutter: clamp(16px, 4vw, 40px)`, dan `--ease`.
 
 ### Tipografi
 
@@ -104,13 +106,13 @@ Halaman utama memuat Google Fonts dengan `display=swap`, `preconnect` ke `fonts.
 
 - **Border tebal 3px** pada kartu, tombol, navbar, dan pemisah; sudut komponen siku (tidak memakai `border-radius`, hanya kursor kustom yang berbentuk lingkaran).
 - **Hard offset shadow** tanpa blur dengan variasi 2px–12px (mis. `6px 6px 0` untuk komponen utama, `8px 8px 0` lime untuk kartu proyek, tilt kartu album, dan tilt kartu foto, `10px 10px 0` lime untuk kartu kategori aktif, `12px 12px 0` pink untuk modal detail dan hover foto About) yang bergeser saat hover/fokus. Kartu lightbox memakai bayangan lembut `0 24px 60px rgba(0,0,0,.65)` dan berubah menjadi `5px 5px 0` pink pada layar ≤640px.
-- **Garis tepi body** kiri-kanan 3px `#444` di halaman utama.
-- **Grid overlay** halus pada latar hero (`hero-grid-overlay`, garis 50px lime transparan 3%); grid 50px transparan 2,5% dari halaman galeri lama hanya tersisa di berkas arsip `galeri/assets/css/style.css` dan tidak dimuat.
-- **Label uppercase** dan aksen lime untuk status aktif/terpilih; pink untuk aksi sekunder/hover; cyan untuk fokus pada lightbox.
-- **Scrollbar kustom** di halaman utama: track hitam (garis kiri 2px `#444`), thumb lime dengan border hitam 2px, hover pink.
-- **Seleksi teks** berlatar lime dengan teks hitam.
-- **Fokus keyboard** memakai outline 3px lime dengan offset 3px (`:focus-visible`); lightbox memakai outline cyan.
-- **Gerak**: `prefers-reduced-motion: reduce` mematikan animasi kartu kategori dan galeri. Efek 3D tilt hanya aktif untuk pointer mouse dan tidak aktif saat reduced motion.
+- **Garis tepi body** kiri-kanan 3px `var(--text-muted)` di halaman utama.
+- **Grid overlay** halus pada latar hero (`hero-grid-overlay`, garis 50px transparan mengikuti `--primary`); grid 50px transparan 2,5% dari halaman galeri lama hanya tersisa di berkas arsip `galeri/assets/css/style.css` dan tidak dimuat.
+- **Label uppercase** dan aksen utama untuk status aktif/terpilih; aksen sekunder untuk aksi hover; aksen tersier untuk fokus pada lightbox.
+- **Scrollbar kustom** di halaman utama: track `var(--bg-primary)` (garis kiri 2px `var(--text-muted)`), thumb `var(--primary)` dengan border 2px `var(--bg-primary)`, hover `var(--accent)`.
+- **Seleksi teks** berlatar `var(--primary)` dengan teks `var(--bg-primary)`.
+- **Fokus keyboard** memakai outline 3px `var(--primary)` dengan offset 3px (`:focus-visible`); lightbox memakai outline `var(--secondary)`.
+- **Gerak**: memakai token `--ease-spring` untuk bukaan modal, bottom sheet, indikator bottom navigation, hover ikon tools, dan transform kartu kategori; efek press memakai transform/shadow saat `:active`; spotlight kartu memakai `::after` radial gradient yang mengikuti `--spot-x`/`--spot-y`. `prefers-reduced-motion: reduce` mematikan spotlight, stagger, rolling number, shared element, FLIP, animasi keluar, animasi kartu kategori, serta animasi wipe tema (tema langsung berganti). Efek 3D tilt hanya aktif untuk pointer mouse dan tidak aktif saat reduced motion.
 
 ### Responsivitas dan Breakpoint
 
@@ -119,12 +121,14 @@ Halaman utama memuat Google Fonts dengan `display=swap`, `preconnect` ke `fonts.
 | Media query | Perubahan utama |
 | :--- | :--- |
 | `max-width: 1024px` | `--section-spacing: 80px`; jarak about/skills mengecil; tools grid 3 kolom |
-| `max-width: 840px` | `.nav-links` disembunyikan; `.hamburger` dan `.mobile-menu` ditampilkan |
+| `max-width: 900px` | Padding dan ukuran huruf tautan desktop dirapatkan serta jarak `.nav-actions` menjadi 6px agar navbar dan tombol tema tetap muat |
+| `max-width: 840px` | `.nav-links` disembunyikan; `.hamburger` dan `.mobile-menu` (bottom sheet) ditampilkan; tombol tema tetap tampil di samping hamburger (44×44px); bottom navigation fixed muncul di bawah bersama padding bawah body 64px + safe-area; back-to-top digeser ke atas bottom navigation |
 | `max-width: 768px` | `--section-spacing: 64px`; hero tidak lagi min-height layar; about, skills, contact, footer jadi satu kolom; projects grid 1 kolom; tombol aksi proyek ≥44px |
-| `max-width: 860px` | Grid kartu kategori tetap 3 kolom dengan area yang sama seperti desktop (Web Dev 2×2 di kiri, Dokumentasi/Design di kanan, 3 kartu sejajar di bawah); gap, padding bilah, dan ukuran huruf diperkecil; semua kartu tampil berwarna tanpa peredupan |
+| `max-width: 860px` | Grid kartu kategori tetap 3 kolom dengan area yang sama seperti desktop (Web Dev 2×2 di kiri, Dokumentasi/UI Design di kanan, 3 kartu sejajar di bawah); gap, padding bilah, dan ukuran huruf diperkecil; semua kartu tampil berwarna tanpa peredupan |
+| `max-width: 560px` | Bento kategori menjadi 2 kolom: Web Dev penuh di baris pertama, Dokumentasi/UI Design berdampingan, Video/WordPress berdampingan, Spreadsheet penuh di baris terakhir; media Web Dev 16:9, Spreadsheet 21:8, teks kartu lebih kecil |
 | `max-width: 480px` | Tools grid 2 kolom; statistik about 1 kolom; tombol hero vertikal penuh; back-to-top lebih rapat |
 | `pointer: coarse` | Kursor kustom disembunyikan, kursor sistem dipakai |
-| `prefers-reduced-motion: reduce` | Semua animasi/transisi dipersingkat menjadi 0,01ms; smooth scroll dimatikan |
+| `prefers-reduced-motion: reduce` | Semua animasi/transisi dipersingkat menjadi 0,01ms; delay reveal/overlay direset; spotlight disembunyikan; smooth scroll dimatikan; efek JS (stagger, rolling number, shared element, FLIP, exit, drag) diganti kondisi instan |
 
 **Panel galeri inline (`.galeri-app` di `style.css`)**
 
@@ -153,8 +157,8 @@ Urutan elemen di `index.html`:
 | 1 | Skip link | — | Tautan "Langsung ke konten" ke `#main` |
 | 2 | Custom cursor | `cursorDot`, `cursorRing` | Kursor kustom (hanya pointer fine) |
 | 3 | Page loader | `loader`, `loaderBar`, `loaderPercent` | Layar boot "NARZETTS / SYSTEM BOOTING..." dengan progress bar |
-| 4 | Navbar | `navbar`, `navLinks`, `hamburger` | Logo, 7 tautan, tombol menu seluler |
-| 5 | Mobile drawer | `mobileMenu` | 7 tautan yang sama untuk layar kecil |
+| 4 | Navbar | `navbar`, `navLinks`, `themeToggle`, `hamburger` | Logo, 7 tautan, tombol tema, tombol menu seluler |
+| 5 | Mobile bottom sheet | `mobileMenu`, `mobileSheet`, `mobileSheetHandle` | Backdrop + lembar bawah berisi 7 tautan yang sama untuk layar kecil |
 | 6 | Hero | `hero` | Nama, username, teks mengetik, 3 tombol aksi |
 | 7 | About | `about` | Foto profil, 3 paragraf, 3 kartu statistik |
 | 8 | Resume | `resume` | Pendidikan, pengalaman organisasi, 11 prestasi |
@@ -164,15 +168,27 @@ Urutan elemen di `index.html`:
 | 12 | Contact | `contact` | Email, Instagram, GitHub, LinkedIn |
 | 13 | Footer | — | Brand, navigasi, sosial, hak cipta |
 | 14 | Back to top | `backToTop` | Tombol kembali ke atas |
-| 15 | Modal detail proyek | `modalOverlay` | Dialog detail proyek |
+| 15 | Bottom navigation | `bottomNav` | Navigasi cepat 4 tautan (Home, Projects, Gallery, Contact) untuk layar ≤840px |
+| 16 | Modal detail proyek | `modalOverlay` | Dialog detail proyek |
 
-### Navbar dan Menu Seluler
+### Navbar, Bottom Sheet, dan Bottom Navigation
 
 - Logo `NARZETTS` mengarah ke `#hero`.
 - Tautan desktop di `.nav-links`: **About** (`#about`), **Resume** (`#resume`), **Skills** (`#skills`), **Tools** (`#tools`), **Projects** (`#projects`), **Gallery** (`#dokumentasi`), dan **Contact** (`#contact`, bergaya tombol `.nav-cta`).
-- Menu seluler (`#mobileMenu`) memuat tautan yang sama; tombol hamburger men-toggle kelas `.active` pada tombol dan menu, serta mengunci scroll body (`overflow: hidden`) selama menu terbuka. Klik salah satu tautan menutup menu dan mengembalikan scroll.
+- Tombol tema (`#themeToggle.theme-toggle`) berada di `.nav-actions` sebelum tombol hamburger. Ikon matahari tampil pada mode gelap (aksi menuju terang) dan ikon bulan pada mode terang (aksi menuju gelap); `aria-label`, `title`, dan ikon diperbarui oleh `script.js`.
+- Menu seluler (`#mobileMenu`, `inert` saat tertutup) kini berupa **bottom sheet**: backdrop gelap ber-blur dengan lembar `.mobile-sheet` yang muncul dari bawah memakai transisi spring `--ease-spring`; tautan di dalamnya masuk bertahap (stagger). Tombol hamburger memiliki `aria-controls="mobileMenu"` dan `aria-expanded`, men-toggle kelas `.active` pada tombol dan menu, serta mengunci scroll body (`overflow: hidden`) selama terbuka.
+- Bottom sheet dapat ditutup lewat tombol hamburger, klik backdrop, tombol `Escape` (fokus kembali ke hamburger), klik tautan, atau menggeser handle (`#mobileSheetHandle`, pointer capture + `touch-action: none`). Saat digeser, lembar mengikuti pointer tanpa transisi; dilepas dan menutup bila jarak geser >96px atau kecepatan >0,55px/ms, selain itu kembali ke posisi dengan spring.
+- **Bottom navigation** (`#bottomNav`) fixed di bawah, hanya tampil pada lebar ≤840px: 4 tautan ikon + label **Home** (`#hero`), **Projects** (`#projects`), **Gallery** (`#dokumentasi`), **Contact** (`#contact`). Scroll spy memperbarui tautan aktif (`aria-current="location"`) dan indikator `.bottom-nav__indicator` meluncur dengan spring mengikuti lebar/posisi tautan aktif. Saat halaman mendekati dasar, Contact aktif; di dalam section Projects, Gallery aktif bila kategori Dokumentasi sedang terbuka, sedangkan bagian sebelum Projects memetakan ke Home. Posisi indikator dihitung ulang saat resize.
 - Navbar mendapat kelas `.scrolled` setelah posisi scroll melewati 50px (latar, blur, dan garis bawah berubah sesuai CSS).
-- Pada lebar ≤840px tautan desktop disembunyikan dan hamburger ditampilkan.
+- Pada lebar ≤900px tautan desktop dirapatkan; pada lebar ≤840px tautan desktop disembunyikan dan hamburger ditampilkan, sementara tombol tema tetap terlihat.
+
+### Tema Gelap/Terang
+
+- Skrip inline kecil di `<head>` `index.html` (dijalankan sebelum `style.css` dimuat) menentukan tema awal: `localStorage["narzetts-theme"]` bila berisi `"dark"` atau `"light"`; jika tidak ada, mengikuti `prefers-color-scheme: light`, dengan bawaan `dark`. Skrip menetapkan `data-theme` pada `<html>` dan `meta[name="theme-color"]` untuk mencegah kilatan tema.
+- Tema gelap memakai token di `:root` dan `.galeri-app`; tema terang meng-override token dan beberapa warna hardcoded lewat selektor `html[data-theme="light"]` di `style.css`.
+- Tombol `#themeToggle` mengganti tema dan menyimpan pilihan ke `localStorage` dengan kunci `narzetts-theme`. Selama belum ada preferensi tersimpan, perubahan preferensi sistem (`matchMedia("(prefers-color-scheme: light)")`) ikut diikuti tanpa disimpan.
+- `meta[name="theme-color"]` diperbarui menjadi `#000000` (gelap) atau `#f4f4ec` (terang); CSS mengatur `color-scheme: dark`/`light` mengikuti `data-theme`.
+- Animasi wipe memakai View Transitions API (`document.startViewTransition`) dengan `clip-path: circle(0px …)` → `circle(radius …)` dari pusat tombol tema pada `::view-transition-new(root)` selama 620ms, tanpa crossfade bawaan. Bila API tidak tersedia, dipakai overlay `.theme-wipe-overlay` berwarna latar tema tujuan dengan animasi WAAPI `clip-path` yang sama lalu memudar. Saat `prefers-reduced-motion: reduce`, tema berganti langsung tanpa animasi. Selama transisi berjalan, klik tema berikutnya diabaikan.
 
 ### Hero
 
@@ -189,10 +205,11 @@ Urutan elemen di `index.html`:
 
 - Gambar profil `images/foto.webp` (736×899) di kolom kiri.
 - Label section **About Me**, judul **Membangun Pengalaman Digital yang Bermakna**, dan tiga paragraf yang menjelaskan minat pada teknologi serta kreativitas digital.
-- Tiga kartu statistik dengan animasi angka:
-  - **29 Projects** — nilai `data-count` disinkronkan otomatis dari `projectsData.length` saat `DOMContentLoaded`; HTML awal berisi `data-count="29"`.
-  - **4 Languages** — bahasa pemrograman di section Skills.
+- Tiga kartu statistik dengan rolling number (odometer):
+  - **28 Projects** — nilai `data-count` disinkronkan otomatis dari `projectsData.length` saat `DOMContentLoaded`; HTML awal berisi `data-count="28"`.
+  - **4 Tech Stack** — bahasa pemrograman di section Skills.
   - **6 Tools** — jumlah kartu di section Tools.
+- Saat kartu terlihat (`IntersectionObserver`, threshold 0.5), setiap angka dibangun menjadi kolom digit `.roll-col` berisi strip `0–9` dua kali; strip bergulir ke digit tujuan dengan spring dan delay 90ms per digit, sedangkan `aria-label` berisi angka akhir. Jika `prefers-reduced-motion: reduce`, angka akhir langsung ditampilkan tanpa gulungan.
 
 ### Resume
 
@@ -248,13 +265,15 @@ Catatan: folder `images/app-icon/` masih menyimpan dua berkas yang tidak direfer
 
 ### Projects dan Modal Detail
 
-- Enam kartu kategori ber-thumbnail dengan `data-category` dan `aria-pressed`: **Web Dev**, **Dokumentasi**, **Design**, **Video**, **WordPress**, **Spreadsheet**. Setiap kartu berisi kolase 1–4 thumbnail: gambar kategori `images/kategori/*.webp` (1200×675, `object-fit: cover`) sebagai bingkai utama ditambah 0–3 gambar pendukung dari `images/portofolio/` (atau `galeri/thumbnail/` untuk Dokumentasi). Klik kartu mengaktifkan kategori tanpa pindah halaman.
-- Tata letak desktop dan mobile sama: Web Dev besar di kiri (2×2), Dokumentasi dan Design bertumpuk di kanan, Video/WordPress/Spreadsheet sejajar di bawah. Di layar ≤860px kartu tetap memakai grid 3 kolom yang sama dengan ukuran teks/bilah lebih ringkas (tidak menumpuk satu kolom).
+- Enam kartu kategori ber-thumbnail dengan `data-category` dan `aria-pressed`: **Web Dev**, **Dokumentasi**, **UI Design**, **Video**, **WordPress**, **Spreadsheet**. Setiap kartu berisi kolase 1–4 thumbnail: gambar kategori `images/kategori/*.webp` (1200×675, `object-fit: cover`) sebagai bingkai utama ditambah 0–3 gambar pendukung dari `images/portofolio/` (atau `galeri/thumbnail/` untuk Dokumentasi). Klik kartu mengaktifkan kategori tanpa pindah halaman.
+- **Bento grid** kategori: di desktop hingga ≤860px Web Dev besar di kiri (2×2), Dokumentasi dan UI Design bertumpuk di kanan, Video/WordPress/Spreadsheet sejajar di bawah (3 kolom; pada ≤860px teks/bilah lebih ringkas dan semua kartu tampil berwarna). Pada ≤560px grid menjadi 2 kolom: Web Dev penuh di baris pertama, Dokumentasi/UI Design berdampingan, Video/WordPress berdampingan, Spreadsheet penuh di baris terakhir; nomor urut `01`–`06` tampil sebagai badge CSS counter di sudut kiri atas tiap kartu.
 - Bilah bawah kartu menampilkan nama kategori dan jumlah karya yang dihitung otomatis dari data (`projectsData` untuk proyek, `window.Galeri.stats` untuk Dokumentasi: `7 album · 533 foto`). Kartu aktif memakai border lime, hard shadow `10px 10px 0`, dan bilah lime; pada layar ≥861px kartu tidak aktif diredam (opacity 0.55 + `saturate(0.35)`) dan kembali penuh saat hover/fokus. Di layar ≤860px semua kartu tampil berwarna.
 - Setiap kartu adalah `<button type="button">` dengan `aria-pressed` dan `aria-controls` (mendukung `Enter`/`Space`). Tanpa hash di URL, state awal adalah **Web Dev**; jika URL saat dibuka memuat hash kategori yang didukung, kategori itu yang aktif. Dokumentasi memuat skrip dan data galeri secara malas saat pertama kali dibuka.
 - Kategori proyek (`web`, `design`, `video`, `wordpress`, `spreadsheet`) merender kartu proyek ke `#projectsGrid` dari `projectsData` (lihat [Data Proyek](#data-proyek)); `dokumentasi` menampilkan panel galeri inline `#galeriPanel`.
-- Panel proyek (`#projectsPanel`) dipisahkan dari pemilih kategori dengan jeda `margin-top: 36px` (sama dengan `#galeriPanel`) dan memiliki kepala panel bergaya sama dengan Dokumentasi: eyebrow `Koleksi Proyek` serta judul besar `#projectsTitle` yang berubah sesuai kategori (**Web Development**, **UI/UX Design**, **Video Production**, **WordPress Development**, **Spreadsheet**) dan jumlah `#projectsCount` (mis. `17 proyek`).
-- Seluruh proyek pada kategori aktif dirender ke `#projectsGrid` tanpa paginasi (misalnya 16 kartu untuk Web Dev); urutan kartu mengikuti urutan objek di `projectsData`.
+- Panel proyek (`#projectsPanel`) dipisahkan dari pemilih kategori dengan jeda `margin-top: 36px` (sama dengan `#galeriPanel`) dan memiliki kepala panel bergaya sama dengan Dokumentasi: eyebrow `Koleksi Proyek` serta judul besar `#projectsTitle` yang berubah sesuai kategori (**Web Development**, **UI Design**, **Video Production**, **WordPress Development**, **Spreadsheet**) dan jumlah `#projectsCount` (mis. `17 proyek`).
+- Perpindahan kategori menganimasikan kartu lama keluar (fade + geser + skala, stagger 18ms per kartu maksimal 7) sebelum kartu baru dirender; tinggi `#projectsGrid` dianimasikan dengan FLIP (WAAPI 420ms, easing spring-like) bila berubah. Kartu baru memakai stagger reveal (`--stagger-i`, delay 55ms per kartu maksimal indeks 8) dan token render membatalkan commit lama bila kategori diklik cepat.
+- Kartu proyek, kartu kategori, kartu tools, kartu statistik, dan item kontak memiliki **spotlight** radial gradient yang mengikuti pointer mouse (hanya `(pointer: fine)` dan tanpa reduced motion) serta **press feedback** `:active` berupa transform dan perubahan hard shadow. Ikon tools membesar dengan spring saat hover kartu.
+- Seluruh proyek pada kategori aktif dirender ke `#projectsGrid` tanpa paginasi (misalnya 17 kartu untuk Web Dev); urutan kartu mengikuti urutan objek di `projectsData`.
 - Hash URL yang didukung: `#web`, `#dokumentasi`, `#design`, `#video`, `#wordpress`, `#spreadsheet`; alias lama `#projects`/`#webdev`/`#web-dev` mengarah ke Web Dev, `#galeri`/`#gallery`/`#docs` ke Dokumentasi. Perubahan hash (`hashchange`) ikut mengaktifkan kategori; hash yang tidak dikenal diabaikan.
 - Setiap kartu berisi:
   - Gambar proyek (`loading="lazy"`, `decoding="async"`) dengan badge kategori di sudut dan ikon pratinjau.
@@ -267,14 +286,16 @@ Catatan: folder `images/app-icon/` masih menyimpan dua berkas yang tidak direfer
 **Modal detail proyek (`#modalOverlay`)**
 
 - Menampilkan judul proyek versi kapital di topbar, gambar proyek, label kategori, judul, deskripsi lengkap (`fullDesc`), baris **Stack Teknologi** (disembunyikan bila proyek tidak punya `languages`), baris **Aplikasi**, dan tombol aksi yang sama dengan kartu.
-- Cara menutup: tombol **X**, klik area overlay di luar modal, atau tombol `Escape`.
-- Fokus dipindahkan ke tombol tutup saat modal terbuka, `Tab`/`Shift+Tab` dijebak di dalam modal (focus trap), dan fokus dikembalikan ke kartu pemicu saat ditutup. Scroll body dikunci selama modal terbuka.
+- **Shared element**: saat dibuka, gambar kartu dikloning menjadi elemen fixed `.shared-element-clone` yang terbang dari posisi gambar kartu ke bingkai `.modal-preview` (WAAPI ±420ms, kurva `cubic-bezier(0.22,1.25,0.36,1)`), sementara `#modalImage` disembunyikan lalu muncul memudar. Saat ditutup, gambar modal terbang kembali ke gambar kartu asal (±340ms) bersamaan dengan animasi keluar modal (fade + `scale(.94)` + geser turun, ±260–320ms). Modal terbuka memakai spring `--ease-spring`.
+- Cara menutup: tombol **X**, klik area overlay di luar modal, atau tombol `Escape`; overlay yang sedang menutup berstatus `pointer-events: none`, dan klik pada kartu lain saat animasi tutup berjalan akan menyelesaikan penutupan lalu membuka modal baru.
+- Fokus dipindahkan ke tombol tutup saat modal terbuka, `Tab`/`Shift+Tab` dijebak di dalam modal (focus trap), dan fokus dikembalikan ke kartu pemicu setelah animasi tutup selesai. Scroll body dikunci selama modal terbuka. Tanpa reduced motion/WAAPI, kloning dilewati dan penutupan berlangsung instan.
 
 ### Contact dan Footer
 
 - Section Contact berisi judul **Mari Bekerja Sama** dan empat kartu tautan: Email, Instagram, GitHub, LinkedIn.
 - Footer memuat logo `NARZETTS`, tagline, kolom **Navigasi** (7 tautan termasuk Gallery), kolom **Terhubung** (Email, Instagram, GitHub, LinkedIn), dan hak cipta `© 2026 Dennis Naufal Orlando (Narzetts). All rights reserved.`
-- Tombol back-to-top (`#backToTop`) muncul setelah scroll melewati 500px dan menggulir halus ke atas saat diklik.
+- Tombol back-to-top (`#backToTop`) muncul setelah scroll melewati 500px dan menggulir halus ke atas saat diklik; pada ≤840px posisinya digeser ke atas bottom navigation.
+- Bottom navigation (`#bottomNav`) hanya tampil pada ≤840px dan memetakan posisi scroll ke salah satu dari 4 tujuan; lihat bagian Navbar, Bottom Sheet, dan Bottom Navigation.
 
 ### Interaksi dan Animasi
 
@@ -282,11 +303,21 @@ Catatan: folder `images/app-icon/` masih menyimpan dua berkas yang tidak direfer
 | :--- | :--- |
 | **Page loader** | Progress naik acak 10–24% setiap 40ms hingga 100%; juga ditutup saat event `window.load`; kelas `.done` ditambahkan 400ms setelah selesai |
 | **Custom cursor** | Hanya aktif jika `(pointer: fine)`; titik mengikuti kursor langsung (offset 4px), ring mengikuti dengan interpolasi linear `0.15` per frame via `requestAnimationFrame`; membesar saat hover elemen interaktif (delegasi `mouseover`/`mouseout`) |
+| **Tema gelap/terang** | Tombol `#themeToggle` mengganti `data-theme` dan menyimpan `narzetts-theme`; wipe lingkaran 620ms dari pusat tombol via View Transitions API (`clip-path` pada `::view-transition-new(root)`), fallback overlay WAAPI, tanpa animasi saat reduced motion; `theme-color` dan label tombol ikut diperbarui |
 | **Typing effect** | Frasa `Web Developer` → `Video Editor` → `UI Designer`; mengetik 80ms/karakter, menghapus 40ms/karakter, jeda 2000ms setelah frasa lengkap, jeda 500ms sebelum frasa berikutnya; jika reduced motion hanya menampilkan `Web Developer` |
-| **Scroll optimization** | Listener `scroll` passif dengan throttle `requestAnimationFrame`; mengatur `.scrolled` pada navbar (>50px) dan `.visible` pada back-to-top (>500px) |
-| **Scroll reveal** | `IntersectionObserver` (`threshold: 0.1`, `rootMargin: 0 0 -40px 0`) menambahkan `.revealed` pada elemen `.reveal`; kelas `.reveal-delay-1` s.d. `.reveal-delay-4` memberi jeda bertingkat |
-| **Statistik animasi** | `IntersectionObserver` (`threshold: 0.5`) menghitung naik dari 0 ke `data-count` dengan langkah `max(1, floor(target/40))` setiap 30ms |
-| **Modal** | Scroll lock, focus trap, `Escape`, restore fokus (lihat bagian Projects) |
+| **Scroll optimization** | Listener `scroll` passif dengan throttle `requestAnimationFrame`; mengatur `.scrolled` pada navbar (>50px), `.visible` pada back-to-top (>500px), dan memperbarui bottom navigation |
+| **Spotlight Card** | Delegasi `pointermove` pada `document` (hanya mouse/fine pointer, tanpa reduced motion) mengisi `--spot-x`/`--spot-y` pada kartu proyek, kategori, tools, statistik, dan item kontak; pseudo-elemen `::after` menampilkan radial gradient `--spotlight-color` 240px yang mengikuti posisi pointer |
+| **Scroll reveal & Stagger** | `IntersectionObserver` (`threshold: 0.1`, `rootMargin: 0 0 -40px 0`) menambahkan `.revealed` pada `.reveal`; `.reveal-delay-1` s.d. `.reveal-delay-4` untuk elemen statis; kartu proyek memakai `--stagger-i` dengan delay `calc(var(--stagger-i) * 55ms)` (maks. indeks 8); tautan bottom sheet masuk berurutan 0,05s–0,29s |
+| **Rolling Number** | `IntersectionObserver` (`threshold: 0.5`) mengubah `.stat-number[data-count]` menjadi odometer `.roll-col`/`.roll-strip` (digit 0–9 dua kali), lalu strip bergulir ke digit tujuan dengan spring 1,15s dan delay 90ms per digit; `aria-label` diisi angka akhir; reduced motion langsung menampilkan angka |
+| **Shared Element** | Kloning gambar fixed terbang dari kartu ke `.modal-preview` saat modal dibuka dan kembali ke kartu saat ditutup (WAAPI, lihat Modal detail proyek) |
+| **Spring** | Token `--ease-spring` dipakai pada bukaan modal, bottom sheet, indikator bottom navigation, hover ikon tools, transform kartu kategori, dan strip rolling number; shared element memakai kurva spring-like |
+| **Layout Animation** | Tinggi `#projectsGrid` dianimasikan dengan WAAPI (`height` lama → baru, 420ms, `cubic-bezier(0.22,1.25,0.36,1)`) setelah kartu baru dirender; `overflow: hidden` + `align-content: start` dilepas saat animasi selesai |
+| **Exit Animation** | Kartu proyek lama keluar dengan fade + geser + skala (170ms, stagger 18ms maks. 7 kartu) sebelum render baru; modal menutup dengan fade + `scale(.94)` + geser turun (260–320ms) dan gambar kembali ke kartu; bottom sheet keluar dengan transisi spring |
+| **Press** | Aturan `:active` (hanya `prefers-reduced-motion: no-preference`) memberi transform dan hard shadow pada tombol, kartu kategori/proyek/tools/statistik, item resume/prestasi/kontak, tautan sosial footer, tautan mobile, bottom navigation, hamburger, tombol tema, dan back-to-top |
+| **Bento Grid** | Grid kategori memakai `grid-template-areas` 3 kolom di desktop/≤860px dan 2 kolom di ≤560px dengan penomoran badge CSS counter `01`–`06` |
+| **Bottom Sheet** | `#mobileMenu` (backdrop) + `.mobile-sheet` (lembar bawah) dengan `inert` saat tertutup, `aria-expanded` pada hamburger, transisi spring, drag handle pointer capture (tutup bila >96px atau >0,55px/ms, selain itu snap-back), tutup via backdrop/Escape/tautan, scroll lock body, fokus kembali ke hamburger |
+| **Bottom Navigation** | `#bottomNav` fixed ≤840px berisi 4 tautan ikon+label; scroll spy memperbarui `.active` + `aria-current="location"`, indikator meluncur via `translateX` dengan spring, dan posisi dihitung ulang saat resize/penggantian kategori |
+| **Modal** | Spring + shared element + exit animation; scroll lock, focus trap, `Escape`, restore fokus (lihat bagian Projects) |
 
 ---
 
@@ -534,7 +565,7 @@ Verifikasi isi folder: masing-masing folder berisi **533 berkas** dengan himpuna
 
 ## Data Proyek
 
-Seluruh data proyek didefinisikan di array `projectsData` pada `script.js` (baris 1–400). Total **29 proyek**.
+Seluruh data proyek didefinisikan di array `projectsData` pada `script.js` (baris 1-388). Total **28 proyek**.
 
 ### Sebaran Kategori
 
@@ -542,11 +573,11 @@ Seluruh data proyek didefinisikan di array `projectsData` pada `script.js` (bari
 | :--- | :---: | :---: | :--- |
 | Web Development | `web` | 17 | Web Dev |
 | WordPress Development | `wordpress` | 2 | WordPress |
-| UI/UX Design | `design` | 5 | Design |
+| UI Design | `design` | 4 | UI Design |
 | Video Production | `video` | 4 | Video |
 | Spreadsheet | `spreadsheet` | 1 | Spreadsheet |
 
-Kartu keenam, **Dokumentasi**, tidak memakai `projectsData`; jumlahnya diambil dari data galeri (`window.Galeri.stats`: 7 album, 533 foto). Total 29 proyek: 14 memiliki `webLink`, 15 memiliki `codeLink`, dan 7 proyek tidak memiliki tautan sama sekali (Chaviet, GEMA, Degame, Website Xiaomi, Noor Compass, DeAnime, Website ETERELSIX); tidak ada proyek yang memakai tautan internal `#...` saat ini.
+Kartu keenam, **Dokumentasi**, tidak memakai `projectsData`; jumlahnya diambil dari data galeri (`window.Galeri.stats`: 7 album, 533 foto). Total 28 proyek: 14 memiliki `webLink`, 15 memiliki `codeLink`, dan 6 proyek tidak memiliki tautan sama sekali (Chaviet, GEMA, Degame, Website Xiaomi, Noor Compass, Website ETERELSIX); tidak ada proyek yang memakai tautan internal `#...` saat ini.
 
 ### Daftar Lengkap Proyek
 
@@ -585,28 +616,27 @@ Kartu keenam, **Dokumentasi**, tidak memakai `projectsData`; jumlahnya diambil d
 | 19 | GEMA | — | Wordpress, XAMPP | — |
 | 20 | Sinyal Perubahan | — | Wordpress, XAMPP | Live: https://sinyalperubahan.rf.gd/ |
 
-**UI/UX Design (5 proyek)**
+**UI Design (4 proyek)**
 
 | # | Proyek | Stack | Aplikasi | Tautan |
 | :---: | :--- | :--- | :--- | :--- |
 | 21 | Degame | — | Figma | — |
 | 22 | Website Xiaomi | — | Figma | — |
 | 23 | Noor Compass | — | Figma | — |
-| 24 | DeAnime | — | Figma | — (gambar memakai `unavailable-image.webp`) |
-| 25 | Website ETERELSIX | — | Figma | — |
+| 24 | Website ETERELSIX | — | Figma | — |
 
 **Video Production (4 proyek)**
 
 | # | Proyek | Stack | Aplikasi | Tautan |
 | :---: | :--- | :--- | :--- | :--- |
-| 26 | TOXIC Society \|\| P5 Kelas X6 SMA Unggul Negeri 4 Lahat | — | CapCut | Tonton: https://youtu.be/eqyS1ZTGoXc |
-| 27 | Film Pendek - TANOS SMA 2024 - Pantauan : Rumah Sejati yang Penuh Kebersamaan - ARKAMITRA | — | CapCut | Tonton: https://youtu.be/X8WmORzoI9Q |
-| 28 | JEJAK LENSA - FILM PENDEK FLS3N TINGKAT KABUPATEN - SMAN 4 LAHAT | — | CapCut | Tonton: https://www.youtube.com/watch?v=mE51dl9vvKs |
-| 29 | Tenggelamnya Kapal Van Der Wijck \| Sendratasik XII P6 \| SMAN 4 Lahat | — | CapCut | Tonton: https://www.youtube.com/watch?v=Q3CzaAOd0V0 |
+| 25 | TOXIC Society \|\| P5 Kelas X6 SMA Unggul Negeri 4 Lahat | — | CapCut | Tonton: https://youtu.be/eqyS1ZTGoXc |
+| 26 | Film Pendek - TANOS SMA 2024 - Pantauan : Rumah Sejati yang Penuh Kebersamaan - ARKAMITRA | — | CapCut | Tonton: https://youtu.be/X8WmORzoI9Q |
+| 27 | JEJAK LENSA - FILM PENDEK FLS3N TINGKAT KABUPATEN - SMAN 4 LAHAT | — | CapCut | Tonton: https://www.youtube.com/watch?v=mE51dl9vvKs |
+| 28 | Tenggelamnya Kapal Van Der Wijck \| Sendratasik XII P6 \| SMAN 4 Lahat | — | CapCut | Tonton: https://www.youtube.com/watch?v=Q3CzaAOd0V0 |
 
 Catatan:
 
-- Nomor 1–29 di atas mengikuti urutan tampil per kategori (hasil filter `projectsData`, sama dengan urutan kartu di situs). Urutan mentah array `projectsData` di `script.js` berselang-seling antar kategori — misalnya RAMADHAN PRODUKTIF 1447 H SMAN 4 LAHAT adalah objek ke-5 dalam array, sedangkan di tabel ini berada di nomor 18.
+- Nomor 1–28 di atas mengikuti urutan tampil per kategori (hasil filter `projectsData`, sama dengan urutan kartu di situs). Urutan mentah array `projectsData` di `script.js` berselang-seling antar kategori — misalnya RAMADHAN PRODUKTIF 1447 H SMAN 4 LAHAT adalah objek ke-5 dalam array, sedangkan di tabel ini berada di nomor 18.
 - Setiap proyek juga memiliki `shortDesc` dan `fullDesc` sendiri di `script.js`; teks lengkap tidak disalin ke README agar tidak terduplikasi.
 
 ### Struktur Objek Proyek
@@ -632,7 +662,7 @@ Catatan:
 1. Simpan gambar pratinjau (disarankan WebP) di `images/portofolio/`.
 2. Tambahkan objek baru ke `projectsData` di `script.js` (urutan array menentukan urutan tampil).
 3. Gunakan nilai `filter` yang sudah ada (`web`, `wordpress`, `design`, `video`, `spreadsheet`) agar muncul di kartu kategori yang tepat. Proyek dengan `filter: "video"` dan `webLink` otomatis menampilkan tombol **Tonton Sekarang**. `webLink` yang diawali `#` (misalnya `#dokumentasi`) dianggap tautan internal dan tidak membuka tab baru; saat ini tidak ada proyek yang memakai `webLink` internal.
-4. Counter proyek di About dan `data-count` disinkronkan otomatis oleh `script.js` (`projectsData.length`), tetapi angka statis `data-count="29"` di `index.html` sebaiknya ikut diperbarui agar sesuai sebelum JS berjalan.
+4. Counter proyek di About dan `data-count` disinkronkan otomatis oleh `script.js` (`projectsData.length`), tetapi angka statis `data-count="28"` di `index.html` sebaiknya ikut diperbarui agar sesuai sebelum JS berjalan.
 5. Perbarui tabel jumlah proyek di README ini bila perlu.
 
 ---
@@ -641,17 +671,18 @@ Catatan:
 
 ### Halaman Utama
 
-`script.js` adalah satu berkas top-level yang dieksekusi dengan `defer`. Struktur aktualnya: data proyek di baris 1–400 (tanpa komentar bagian), blok `// DOM Elements Cache` (tanpa nomor) berisi objek `elements` (termasuk `categoryCards`, `projectsPanel`, `projectsTitle`, `projectsCount`, `projectsGrid`, `galeriPanel`, `galeriLoading`), lalu 9 bagian bernomor:
+`script.js` adalah satu berkas top-level yang dieksekusi dengan `defer`. Struktur aktualnya: data proyek di baris 1-388 (tanpa komentar bagian), blok `// DOM Elements Cache` (tanpa nomor) berisi objek `elements` (termasuk `themeToggle`, `categoryCards`, `projectsPanel`, `projectsTitle`, `projectsCount`, `projectsGrid`, `galeriPanel`, `galeriLoading`, `mobileSheet`, `mobileSheetHandle`, `bottomNav`), blok `// 0. Tema Gelap/Terang dengan Animasi Wipe`, lalu 9 bagian bernomor:
 
-1. `// 1. Terminal Typing Effect in Hero` — `typeAnimation()` dengan `typingPhrases` dan `setTimeout` rekursif.
-2. `// 2. Custom Cursor with Event Delegation (Ultra Lightweight & Responsive)` — deteksi `(pointer: fine)`, listener `mousemove` pasif, loop `requestAnimationFrame` (`animateRing()`) untuk ring, delegasi hover.
+0. `// 0. Tema Gelap/Terang dengan Animasi Wipe` - konstanta `THEME_STORAGE_KEY`, `THEME_COLORS`, `prefersReducedMotion`; `currentTheme()`, `getSavedTheme()`, `updateThemeUi()`, `applyTheme()`, `runFallbackWipe()`, dan `toggleTheme()` (View Transitions API atau overlay fallback), serta listener klik tombol tema dan perubahan `prefers-color-scheme`.
+1. `// 1. Terminal Typing Effect in Hero` - `typeAnimation()` dengan `typingPhrases` dan `setTimeout` rekursif.
+2. `// 2. Custom Cursor with Event Delegation (Ultra Lightweight & Responsive)` — deteksi `(pointer: fine)`, listener `mousemove` pasif, loop `requestAnimationFrame` (`animateRing()`) untuk ring, delegasi hover; dilanjutkan blok `// 2b. Spotlight Card` (delegasi `pointermove` untuk `--spot-x`/`--spot-y`).
 3. `// 3. Fast & Smooth Page Loader` — interval 40ms dan `window.load` → `finishLoader()`.
-4. `// 4. Mobile Menu Navigation` — toggle kelas dan scroll lock.
-5. `// 5. Scroll Optimization (Navbar & Back To Top)` — throttle `requestAnimationFrame` untuk navbar dan back-to-top.
-6. `// 6. Scroll Reveal & Number Counter Observers` — `initRevealObserver()` dan `statsObserver`.
-7. `// 7. Projects Categories, Hash Routing & Inline Gallery (lazy)` — konstanta `PROJECT_CATEGORIES`, `CATEGORY_KEYS`, `CATEGORY_TITLES`, `HASH_ALIASES`, `GALERI_SCRIPTS`; `categoryFromHash()`, `isInternalLink()`, `projectActionsHtml()`, `updateCategoryCounts()`, `renderProjects()` (merender seluruh proyek kategori aktif tanpa paginasi), `loadGaleriScript()`/`ensureGaleriLoaded()` (memuat 6 skrip galeri berurutan sekali saja), `closeGalleryOverlays()`, `activateCategory()`, `scrollToProjects()`, `goToCategory()`, listener kartu kategori, delegasi klik global pada `document` untuk `a[href^="#"]` yang hash-nya alias kategori, dan listener `hashchange`.
-8. `// 8. Project Details Modal` — delegasi klik dan keyboard pada `#projectsGrid` (tautan internal `#...` di kartu ditangani lebih dulu), `closeModal()`, focus trap `Tab`, `Escape`, tombol aksi memakai `projectActionsHtml()`.
-9. `// 9. Initial Startup` — pada `DOMContentLoaded`: sinkronisasi `data-count` proyek dari `projectsData.length`, `updateCategoryCounts()`, `activateCategory(hashCategory || 'web', { updateHash: false })`, scroll ke Projects via `requestAnimationFrame` bila hash kategori ada, dan `initRevealObserver()`.
+4. `// 4. Mobile Menu (Bottom Sheet) & Bottom Navigation` — `resetSheetDrag()`, `setMobileMenu()`, drag handle pointer capture dengan ambang jarak/kecepatan, listener `Escape`, serta `positionBottomNavIndicator()`, `setActiveBottomNav()`, `updateBottomNav()` (scroll spy + indikator).
+5. `// 5. Scroll Optimization (Navbar & Back To Top)` — throttle `requestAnimationFrame` untuk navbar, back-to-top, dan bottom navigation; listener resize menghitung ulang indikator; tombol back-to-top.
+6. `// 6. Scroll Reveal & Number Counter Observers` — `initRevealObserver()`, `buildRollingNumber()`, dan `statsObserver` (odometer).
+7. `// 7. Projects Categories, Hash Routing & Inline Gallery (lazy)` — konstanta `PROJECT_CATEGORIES`, `CATEGORY_KEYS`, `CATEGORY_TITLES`, `HASH_ALIASES`, `GALERI_SCRIPTS`; `categoryFromHash()`, `isInternalLink()`, `projectActionsHtml()`, `updateCategoryCounts()`, `renderProjects()` (exit animation, token guard `projectRenderToken`, render seluruh proyek kategori aktif, stagger `--stagger-i`, FLIP tinggi grid), `loadGaleriScript()`/`ensureGaleriLoaded()` (memuat 6 skrip galeri berurutan sekali saja), `closeGalleryOverlays()`, `activateCategory()`, `scrollToProjects()`, `goToCategory()`, listener kartu kategori, delegasi klik global pada `document` untuk `a[href^="#"]` yang hash-nya alias kategori, dan listener `hashchange`.
+8. `// 8. Project Details Modal (Shared Element, Spring & Exit Animation)` — delegasi klik dan keyboard pada `#projectsGrid` (tautan internal `#...` di kartu ditangani lebih dulu), `removeSharedClones()`, `playSharedElement()`, `openProjectModal()`, `finalizeModalClose()`, `closeModal()`, focus trap `Tab`, `Escape`, tombol aksi memakai `projectActionsHtml()`.
+9. `// 9. Initial Startup` — pada `DOMContentLoaded`: sinkronisasi `data-count` proyek dari `projectsData.length`, `updateCategoryCounts()`, `positionBottomNavIndicator(false)`, `activateCategory(hashCategory || 'web', { updateHash: false })`, scroll ke Projects via `requestAnimationFrame` bila hash kategori ada, dan `initRevealObserver()`.
 
 Tidak ada modul ES, bundler, atau dependensi runtime selain Google Fonts.
 
@@ -684,7 +715,11 @@ Alur status sibuk: `download.js` memanggil `G.setBusy(true/false)`; `gallery.js`
 - Struktur heading hierarkis (h1 di hero, h2 per section, h3 di subbagian dan judul kartu proyek).
 - Kartu kategori memakai `<button type="button">` dengan `aria-pressed` dan `aria-controls`; kartu proyek memakai `role="button"`, `tabindex="0"`, dan `aria-label`; kartu Dokumentasi mengarah ke `#galeriPanel`.
 - Modal: `role="dialog"`, `aria-modal="true"`, `aria-labelledby="modalTitle"`, fokus awal ke tombol tutup, focus trap `Tab`/`Shift+Tab`, `Escape`, klik overlay, dan pemulihan fokus ke kartu pemicu.
-- `prefers-reduced-motion` mematikan animasi; `(pointer: coarse)` menghilangkan kursor kustom.
+- `prefers-reduced-motion` mematikan animasi, termasuk spotlight, stagger, rolling number (angka akhir langsung tampil), shared element/FLIP/exit, bottom sheet/indikator, dan animasi wipe saat mengganti tema (tema berganti langsung); `(pointer: coarse)` menghilangkan kursor kustom.
+- Bottom sheet seluler: tombol hamburger memiliki `aria-controls="mobileMenu"` dan `aria-expanded` yang sinkron; `#mobileMenu` memakai `inert` saat tertutup dan dilepas saat terbuka, memiliki `<nav aria-label="Menu navigasi seluler">`, serta handle geser bertanda `aria-hidden="true"`; `Escape` menutup sheet dan mengembalikan fokus ke hamburger.
+- Bottom navigation memakai `<nav aria-label="Navigasi cepat">`, keempat ikon SVG-nya dekoratif (`aria-hidden="true"`, `focusable="false"`), dan tautan aktif ditandai `aria-current="location"`.
+- Tombol tema memiliki `aria-label` dan `title` yang berubah sesuai mode; kedua ikon SVG-nya dekoratif (`aria-hidden="true"`, `focusable="false"`).
+- Rolling number memakai `aria-label` berisi angka akhir dengan digit visual `.roll-col` bertanda `aria-hidden="true"`.
 - Teks alternatif pada gambar (foto profil, ikon tools, gambar proyek, thumbnail); tombol ikon memiliki `aria-label`.
 - `noscript` menyediakan pesan dan tautan GitHub.
 
@@ -698,7 +733,7 @@ Alur status sibuk: `download.js` memanggil `G.setBusy(true/false)`; `gallery.js`
 - Gambar thumbnail memakai `alt` dari keterangan foto; lightbox memakai `aria-labelledby` dan `aria-describedby`.
 - Target sentuh diperbesar (≥44px) pada pointer coarse dan layar kecil.
 - `prefers-reduced-motion` menonaktifkan tilt, animasi kartu, dan transisi panjang.
-- Judul dan tombol memakai teks yang jelas. Tiga belas ikon SVG pada UI galeri inline di `index.html` (pencarian album, kembali ke album, unduh album, dua chevron menu, pencarian dalam album, zoom keluar/masuk, unduh dan chevron lightbox, tutup lightbox, serta sebelumnya/berikutnya) memakai `aria-hidden="true"` dan `focusable="false"`; tombol yang memuatnya sudah memiliki `aria-label` atau teks. Ikon lain di `index.html` (mis. hero, sosial, prestasi, skill, kontak, modal) dan ikon yang dibuat `script.js` (pratinjau serta aksi proyek) tidak memakai `focusable="false"`.
+- Judul dan tombol memakai teks yang jelas. Tiga belas ikon SVG pada UI galeri inline di `index.html` (pencarian album, kembali ke album, unduh album, dua chevron menu, pencarian dalam album, zoom keluar/masuk, unduh dan chevron lightbox, tutup lightbox, serta sebelumnya/berikutnya) memakai `aria-hidden="true"` dan `focusable="false"`; tombol yang memuatnya sudah memiliki `aria-label` atau teks. Ikon tombol tema (`.theme-toggle__sun`, `.theme-toggle__moon`) juga memakai `aria-hidden="true"` dan `focusable="false"`. Ikon lain di `index.html` (mis. hero, sosial, prestasi, skill, kontak, modal) dan ikon yang dibuat `script.js` (pratinjau serta aksi proyek) tidak memakai `focusable="false"`.
 
 ### Daftar Pintasan Keyboard
 
@@ -706,7 +741,9 @@ Alur status sibuk: `download.js` memanggil `G.setBusy(true/false)`; `gallery.js`
 | :--- | :--- | :--- |
 | Halaman utama | `Tab` / `Shift+Tab` | Berpindah fokus; di modal terjebak di dalam dialog |
 | Halaman utama | `Enter` / `Space` saat fokus kartu proyek | Membuka modal detail proyek |
-| Halaman utama | `Escape` | Menutup modal proyek |
+| Halaman utama | `Escape` | Menutup bottom sheet seluler (jika terbuka, fokus kembali ke hamburger) atau modal proyek (jika terbuka) |
+| Halaman utama | `Enter` / `Space` saat fokus tombol tema | Mengganti mode gelap/terang |
+| Halaman utama | `Tab` / `Shift+Tab` / `Enter` saat fokus bottom navigation | Berpindah antar tautan Home, Projects, Gallery, Contact dan menggulir ke section tujuan |
 | Lembar album | `Escape` | Menutup menu unduh album bila terbuka; membatalkan mode pilih; menghapus pencarian bila fokus di kolom pencarian dan berisi teks; atau menutup lembar album |
 | Menu dropdown album/lightbox | `ArrowDown` / `ArrowUp` | Memindahkan fokus antaritem menu |
 | Menu dropdown album/lightbox | `Home` / `End` | Fokus ke item pertama / terakhir |
@@ -719,7 +756,8 @@ Alur status sibuk: `download.js` memanggil `G.setBusy(true/false)`; `gallery.js`
 | Lightbox | Klik dua kali / ketuk dua kali | Zoom 2,5× di titik tersebut atau reset ke 100% |
 | Lightbox | `Ctrl` + wheel (atau wheel saat sudah zoom) | Zoom di posisi kursor |
 | Lightbox | Geser / swipe / pinch | Navigasi antarfoto (saat 100%), pan (saat zoom), pinch zoom 100–500% |
-| Menu seluler | `Escape` | Menutup menu seluler |
+| Menu seluler (bottom sheet) | `Escape` | Menutup menu seluler dan mengembalikan fokus ke tombol hamburger |
+| Menu seluler (bottom sheet) | Geser handle ke bawah | Mengikuti pointer; menutup bila geser >96px atau kecepatan >0,55px/ms, selain itu kembali dengan spring |
 
 Catatan: pintasan lightbox diabaikan saat tombol modifier (`Alt`, `Ctrl`, `Meta`) ditekan dan saat menu unduh lightbox sedang terbuka.
 
@@ -727,16 +765,16 @@ Catatan: pintasan lightbox diabaikan saat tombol modifier (`Alt`, `Ctrl`, `Meta`
 
 ## Struktur Folder
 
-Ukuran dibulatkan; total proyek **2.200 berkas, ±1.126,03 MB (≈1,10 GiB)**.
+Ukuran dibulatkan; total proyek **2.199 berkas, ±1.126,08 MB (≈1,10 GiB)**.
 
 ```text
 Narzetts/
-├── index.html                    # Halaman utama portfolio + UI galeri inline (±51,9 KB)
-├── style.css                     # Tema, layout halaman utama, kartu kategori, CSS galeri ter-scope (.galeri-app) (±82,8 KB)
-├── script.js                     # Data 29 proyek, routing hash, lazy load galeri, modal (±47,6 KB)
+├── index.html                    # Halaman utama portfolio + UI galeri inline (±54,5 KB)
+├── style.css                     # Tema, layout halaman utama, interaksi, kartu kategori, CSS galeri ter-scope (.galeri-app) (±95,5 KB)
+├── script.js                     # Data 28 proyek, routing hash, animasi, lazy load galeri, modal (±63,8 KB)
 ├── site.webmanifest              # Manifest PWA (580 B)
-├── README.md                     # Dokumentasi ini (±80,1 KB)
-├── images/                       # 49 berkas, ±7,61 MB
+├── README.md                     # Dokumentasi ini (±92,5 KB)
+├── images/                       # 48 berkas, ±7,60 MB
 │   ├── favicon.webp              # Favicon modern 1254×1254 RGBA (±141 KB)
 │   ├── favicon.png               # Favicon/Apple touch icon 1254×1254 RGBA (±1,3 MB)
 │   ├── icon-192.png              # Ikon PWA 192×192
@@ -745,8 +783,8 @@ Narzetts/
 │   ├── kategori/                 # 6 thumbnail WebP 1200×675 untuk kartu kategori (±343 KB)
 │   ├── app-icon/                 # 8 berkas: 6 ikon WebP terpakai (vscode, capcut, xampp, figma, canva,
 │   │                             #   google-sheets) + after effect.webp dan capcut.png (tidak direferensikan)
-│   └── portofolio/               # 30 berkas: 29 gambar proyek terpakai (unavailable-image.webp 800×600,
-│                                 #   ss1–ss11.webp, ss13–ss26.webp, ss27.png, ss28.png 1920×1080, ss29.webp 1440×900; tanpa ss12)
+│   └── portofolio/               # 29 berkas: 28 gambar proyek terpakai (ss1–ss11.webp, ss13–ss26.webp,
+│                                 #   ss27.png, ss28.png 1920×1080, ss29.webp 1440×900; tanpa ss12)
 │                                 #   + galeri.webp 1280×720 (tidak direferensikan)
 └── galeri/                       # 2.146 berkas, ±1.118,17 MB
     ├── index.html                # Pengalih ke ../index.html#dokumentasi (±1,1 KB)
@@ -777,7 +815,7 @@ Narzetts/
 
 Catatan struktur:
 
-- Total berkas non-galeri: 54 berkas, ±7,86 MB (5 berkas root + 49 berkas `images/`). Total folder `galeri/`: 2.146 berkas, ±1.118,17 MB (13 aset + `index.html` + 4 folder × 533 berkas).
+- Total berkas non-galeri: 53 berkas, ±7,87 MB (5 berkas root + 48 berkas `images/`). Total folder `galeri/`: 2.146 berkas, ±1.118,17 MB (13 aset + `index.html` + 4 folder × 533 berkas).
 - Folder `original/` (foto asli) dan `tools/` dari proyek galeri asli **tidak disertakan**. Field `asli` di `data.js` hanya menyimpan path arsip sebagai metadata.
 - Font `Instrument Serif` dari proyek galeri asli tidak disertakan; hanya `nunito-sans-latin.woff2` yang dibutuhkan untuk frame unduhan.
 - `galeri/data-lokal/` hanya dibutuhkan untuk unduhan saat halaman dibuka lewat `file://`. Untuk publikasi HTTP, folder ini bisa dihapus (menghemat ±588 MB; sisa proyek ±537,85 MB).
@@ -846,6 +884,7 @@ Unggah seluruh isi folder proyek (termasuk struktur `galeri/`) ke hosting statis
 <meta name="twitter:image" content="images/foto.webp" />
 ```
 
+- `meta[name="theme-color"]` awal bernilai `#000000`; skrip tema di `<head>` dan `script.js` memperbaruinya menjadi `#000000` (gelap) atau `#f4f4ec` (terang).
 - Meta mobile web app: `apple-mobile-web-app-capable=yes`, `apple-mobile-web-app-status-bar-style=black-translucent`, `apple-mobile-web-app-title=Narzetts`.
 - Favicon: `images/favicon.webp` dan `images/favicon.png` (dengan `sizes="32x32"`), shortcut icon, dan apple-touch-icon.
 - `lang="id"` pada elemen `<html>`.
@@ -894,9 +933,9 @@ Unggah seluruh isi folder proyek (termasuk struktur `galeri/`) ke hosting statis
 | :--- | :--- |
 | **Tanpa framework** | Tidak ada React/Vue/Tailwind/bundler; hanya HTML, CSS, JS murni |
 | **Skrip `defer` & lazy load** | `script.js` memakai `defer`; enam skrip galeri (`data.js`, `logos.js`, `app.js`, `download.js`, `lightbox.js`, `gallery.js`) baru disuntikkan berurutan saat kartu Dokumentasi pertama kali dibuka |
-| **Event delegation** | Kursor kustom, kartu proyek, grid galeri, dan album memakai listener pada container, bukan per elemen |
-| **Throttle `requestAnimationFrame`** | Listener scroll halaman utama berjalan maksimal sekali per frame |
-| **`IntersectionObserver`** | Satu observer untuk semua `.reveal`; observer terpisah untuk statistik |
+| **Event delegation** | Kursor kustom, spotlight kartu, kartu proyek, grid galeri, dan album memakai listener pada container, bukan per elemen |
+| **Throttle `requestAnimationFrame`** | Listener scroll halaman utama berjalan maksimal sekali per frame (navbar, back-to-top, dan scroll spy bottom navigation) |
+| **`IntersectionObserver`** | Satu observer untuk semua `.reveal`; observer terpisah untuk rolling number statistik |
 | **`ResizeObserver`** | Grid galeri dan kartu lightbox dihitung ulang saat ukuran berubah |
 | **Lazy loading gambar** | `loading="lazy"` dan `decoding="async"` pada thumbnail, ikon tools, dan gambar proyek |
 | **Format WebP** | Thumbnail, gambar web, ikon tools, dan portofolio memakai WebP; JPG hanya untuk unduhan |
@@ -905,8 +944,8 @@ Unggah seluruh isi folder proyek (termasuk struktur `galeri/`) ke hosting statis
 | **Preload tetangga** | Lightbox mempreload foto sebelum/sesudahnya dan membersihkan cache setelah 30 URL |
 | **Data lokal sesuai kebutuhan** | `data-lokal/<kode>.js` hanya dimuat per foto saat unduhan via `file://` |
 | **Font `display=swap` + `preconnect`** | Teks tampil segera; koneksi Google Fonts dimulai lebih awal |
-| **Animasi GPU** | Animasi memakai `transform` dan `opacity`; efek tilt memakai CSS custom property |
-| **Reduced motion** | Animasi dimatikan untuk pengguna yang memintanya |
+| **Animasi GPU** | Animasi memakai `transform` dan `opacity`; spotlight dan tilt memakai CSS custom property; shared element, exit, stagger, dan FLIP tinggi grid memakai Web Animations API |
+| **Reduced motion** | Animasi CSS dipersingkat dan efek JS (spotlight, stagger, rolling number, shared element, FLIP, exit) diganti kondisi instan |
 
 ---
 
@@ -928,16 +967,16 @@ Unggah seluruh isi folder proyek (termasuk struktur `galeri/`) ke hosting statis
 
 | Bagian | Berkas | Ukuran |
 | :--- | :---: | :---: |
-| Berkas root (`index.html`, `style.css`, `script.js`, `site.webmanifest`, `README.md`) | 5 | ±0,25 MB |
-| `images/` (6 ikon tools terpakai + 2 ikon tidak direferensikan, 6 thumbnail kategori, 30 gambar portofolio) | 49 | ±7,61 MB |
-| **Subtotal non-galeri** | **54** | **±7,86 MB** |
+| Berkas root (`index.html`, `style.css`, `script.js`, `site.webmanifest`, `README.md`) | 5 | ±0,30 MB |
+| `images/` (6 ikon tools terpakai + 2 ikon tidak direferensikan, 6 thumbnail kategori, 29 gambar portofolio) | 48 | ±7,60 MB |
+| **Subtotal non-galeri** | **53** | **±7,87 MB** |
 | `galeri/index.html` + `galeri/assets/` | 14 | ±0,54 MB |
 | `galeri/thumbnail/` | 533 | 12,57 MB |
 | `galeri/web/` | 533 | 76,07 MB |
 | `galeri/unduh/` | 533 | 440,98 MB |
 | `galeri/data-lokal/` | 533 | 588,02 MB |
 | **Subtotal galeri** | **2.146** | **±1.118,17 MB** |
-| **Total proyek** | **2.200** | **±1.126,03 MB (≈1,10 GiB)** |
+| **Total proyek** | **2.199** | **±1.126,08 MB (≈1,10 GiB)** |
 
 Catatan pengelolaan:
 
@@ -952,8 +991,9 @@ Catatan pengelolaan:
 
 ### Mengubah Warna atau Tipografi
 
-- Halaman utama: ubah token di `:root` bagian atas `style.css`.
-- Panel galeri inline: ubah token di blok `.galeri-app` pada bagian akhir `style.css` (`--bg`, `--primary`, `--accent`, `--secondary`, `--display`, `--mono`, dst.).
+- Halaman utama: ubah token tema gelap di `:root` bagian atas `style.css`; ubah token tema terang di blok `html[data-theme="light"]` pada awal `style.css` (serta override warna hardcoded di blok `TEMA TERANG & ANIMASI WIPE`). Kecepatan/tempo spring diatur lewat `--ease-spring`, warna spotlight lewat `--spotlight-color` (gelap/terang), dan delay stagger kartu proyek lewat `calc(var(--stagger-i) * 55ms)` pada bagian `INTERACTION EFFECTS`.
+- Panel galeri inline: ubah token tema gelap di blok `.galeri-app` dan token tema terang di blok `html[data-theme="light"] .galeri-app` pada bagian akhir `style.css` (`--bg`, `--primary`, `--accent`, `--secondary`, `--display`, `--mono`, dst.).
+- Jika mengubah warna latar tema, samakan juga `THEME_COLORS` di `script.js` (nilai `meta[name="theme-color"]` dan warna overlay fallback) serta nilai warna di skrip init tema `<head>` `index.html`.
 - `galeri/assets/css/style.css` hanya arsip gaya halaman galeri lama dan tidak memengaruhi tampilan saat ini.
 
 ### Menambah atau Mengubah Proyek
@@ -991,7 +1031,6 @@ Saat ini deteksi merek di `app.js` (`BRAND`) hanya mengenali `canon`, `nikon`, d
 - **Frame unduhan** memakai canvas dan font Nunito Sans lokal; browser harus mendukung Canvas 2D, `toBlob`, dan `document.fonts`. Bila font gagal dimuat dalam 2,5 detik, frame tetap dibuat dengan font fallback.
 - **PWA tanpa service worker**: manifest tersedia, tetapi tidak ada caching offline.
 - **Aset tidak disertakan**: folder `original/` dan `tools/` dari proyek galeri sumber tidak ada di repo ini; field `asli` pada data hanya metadata.
-- **Gambar `DeAnime`** memakai `images/portofolio/unavailable-image.webp` karena tidak ada tangkapan layar proyek.
 - **Aset tidak direferensikan**: `images/app-icon/capcut.png`, `images/app-icon/after effect.webp`, dan `images/portofolio/galeri.webp` masih ada di folder proyek tetapi tidak dipakai halaman maupun skrip mana pun. Ketiganya hanya didokumentasikan di README ini dan tidak dihapus.
 - **Browser**: ditujukan untuk browser modern yang mendukung `inert`, Pointer Events, `ResizeObserver`, `AbortController`, `replaceAll`, dan CSS container queries (Chrome/Edge/Firefox/Safari versi terbaru).
 

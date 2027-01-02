@@ -37,6 +37,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
+    <!-- Theme Init (sebelum render untuk mencegah flash) -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          var saved = localStorage.getItem("narzetts-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch (_) {}
+        if (!theme) {
+          try {
+            if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+              theme = "light";
+            }
+          } catch (_) {}
+        }
+        if (!theme) theme = "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f4ec" : "#000000");
+      })();
+    </script>
+
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css" />
 
@@ -65,32 +87,46 @@
     <header class="navbar" id="navbar">
       <div class="container">
         <a href="#hero" class="nav-logo">NARZETTS</a>
-        <nav class="nav-links" id="navLinks">
+        <div class="nav-actions">
+          <nav class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#resume">Resume</a>
+            <a href="#skills">Skills</a>
+            <a href="#tools">Tools</a>
+            <a href="#projects">Projects</a>
+            <a href="#dokumentasi">Gallery</a>
+            <a href="#contact" class="nav-cta">Contact</a>
+          </nav>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti ke mode terang" title="Mode terang">
+            <svg class="theme-toggle__icon theme-toggle__sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Buka Menu Navigasi" aria-controls="mobileMenu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Bottom Sheet Menu -->
+    <div class="mobile-menu" id="mobileMenu" inert>
+      <div class="mobile-sheet" id="mobileSheet">
+        <span class="mobile-sheet__handle" id="mobileSheetHandle" aria-hidden="true"></span>
+        <nav aria-label="Menu navigasi seluler">
           <a href="#about">About</a>
           <a href="#resume">Resume</a>
           <a href="#skills">Skills</a>
           <a href="#tools">Tools</a>
           <a href="#projects">Projects</a>
           <a href="#dokumentasi">Gallery</a>
-          <a href="#contact" class="nav-cta">Contact</a>
+          <a href="#contact">Contact</a>
         </nav>
-        <button class="hamburger" id="hamburger" aria-label="Buka Menu Navigasi">
-          <span></span><span></span><span></span>
-        </button>
       </div>
-    </header>
-
-    <!-- Mobile Drawer Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <nav>
-        <a href="#about">About</a>
-        <a href="#resume">Resume</a>
-        <a href="#skills">Skills</a>
-        <a href="#tools">Tools</a>
-        <a href="#projects">Projects</a>
-        <a href="#dokumentasi">Gallery</a>
-        <a href="#contact">Contact</a>
-      </nav>
     </div>
 
     <!-- Hero Section -->
@@ -154,12 +190,12 @@
             </div>
             <div class="about-stats">
               <div class="stat-card">
-                <div class="stat-number" data-count="29" id="statProjectsCount">0</div>
+                <div class="stat-number" data-count="28" id="statProjectsCount">0</div>
                 <div class="stat-label">Projects</div>
               </div>
               <div class="stat-card">
                 <div class="stat-number" data-count="4">0</div>
-                <div class="stat-label">Languages</div>
+                <div class="stat-label">Tech Stack</div>
               </div>
               <div class="stat-card">
                 <div class="stat-number" data-count="6">0</div>
@@ -471,8 +507,8 @@
               </span>
             </span>
             <span class="category-card__bar">
-              <span class="category-card__name">Design</span>
-              <span class="category-card__count" data-count-for="design">5 proyek</span>
+              <span class="category-card__name">UI Design</span>
+              <span class="category-card__count" data-count-for="design">4 proyek</span>
             </span>
           </button>
           <button type="button" class="category-card category-card--video" data-category="video" aria-pressed="false" aria-controls="projectsPanel">
@@ -699,6 +735,42 @@
         <polyline points="18 15 12 9 6 15" />
       </svg>
     </button>
+
+    <!-- Bottom Navigation (mobile) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi cepat">
+      <a href="#hero" class="bottom-nav__item active" data-nav="hero" aria-current="location">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9.5V21h14V9.5" />
+        </svg>
+        <span>Home</span>
+      </a>
+      <a href="#projects" class="bottom-nav__item" data-nav="projects">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+        </svg>
+        <span>Projects</span>
+      </a>
+      <a href="#dokumentasi" class="bottom-nav__item" data-nav="dokumentasi">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <polyline points="21 15 16 10 5 21" />
+        </svg>
+        <span>Gallery</span>
+      </a>
+      <a href="#contact" class="bottom-nav__item" data-nav="contact">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+        <span>Contact</span>
+      </a>
+      <span class="bottom-nav__indicator" aria-hidden="true"></span>
+    </nav>
 
     <!-- Modal Overlay & Popup for Projects -->
     <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

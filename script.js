@@ -283,7 +283,7 @@ const projectsData = [
         },
         {
           filter: "design",
-          category: "UI/UX Design",
+          category: "UI Design",
           image: "images/portofolio/ss9.webp",
           title: "Degame",
           shortDesc:
@@ -291,11 +291,11 @@ const projectsData = [
           fullDesc:
             "Degame adalah platform instalasi game PC yang memudahkan pengguna mengunduh, menginstal, dan mengelola game secara cepat, aman, dan praktis dalam satu tempat.",
           apps: ["Figma"],
-          badge: "UI/UX",
+          badge: "UI Design",
         },
         {
           filter: "design",
-          category: "UI/UX Design",
+          category: "UI Design",
           image: "images/portofolio/ss10.webp",
           title: "Website Xiaomi",
           shortDesc:
@@ -303,11 +303,11 @@ const projectsData = [
           fullDesc:
             "Website Xiaomi menampilkan promosi Xiaomi 13 Ultra dengan fokus pada keunggulan kamera profesional, performa tinggi, dan desain premium. Halaman ini menyajikan spesifikasi utama, fitur unggulan, serta visual produk yang menarik untuk memberikan informasi singkat dan jelas kepada pengguna.",
           apps: ["Figma"],
-          badge: "UI/UX",
+          badge: "UI Design",
         },
         {
           filter: "design",
-          category: "UI/UX Design",
+          category: "UI Design",
           image: "images/portofolio/ss11.webp",
           title: "Noor Compass",
           shortDesc:
@@ -315,23 +315,11 @@ const projectsData = [
           fullDesc:
             "Noor Compass adalah aplikasi Islami yang membantu pengguna menemukan arah kiblat, membaca Al-Qur'an, dan mengakses berita Islami secara praktis dalam satu platform. Aplikasi ini dirancang sederhana, akurat, dan mudah digunakan untuk mendukung aktivitas ibadah sehari-hari.",
           apps: ["Figma"],
-          badge: "UI/UX",
+          badge: "UI Design",
         },
         {
           filter: "design",
-          category: "UI/UX Design",
-          image: "images/portofolio/unavailable-image.webp",
-          title: "DeAnime",
-          shortDesc:
-            "DeAnime adalah platform streaming anime yang memudahkan pengguna menonton berbagai judul anime secara online dalam satu tempat. Platform ini menawarkan akses cepat, tampilan sederhana, dan koleksi anime yang beragam untuk pengalaman menonton yang praktis dan nyaman.",
-          fullDesc:
-            "DeAnime adalah platform streaming anime yang memudahkan pengguna menonton berbagai judul anime secara online dalam satu tempat. Platform ini menawarkan akses cepat, tampilan sederhana, dan koleksi anime yang beragam untuk pengalaman menonton yang praktis dan nyaman.",
-          apps: ["Figma"],
-          badge: "UI/UX",
-        },
-        {
-          filter: "design",
-          category: "UI/UX Design",
+          category: "UI Design",
           image: "images/portofolio/ss13.webp",
           title: "Website ETERELSIX",
           shortDesc:
@@ -339,7 +327,7 @@ const projectsData = [
           fullDesc:
             "Website ETERELSIX adalah website kelas yang menyajikan informasi lengkap seperti biodata siswa, struktur organisasi kelas, jadwal pelajaran, jadwal piket, serta galeri kegiatan. Website ini dirancang sederhana dan terorganisir untuk memudahkan akses informasi dan dokumentasi aktivitas kelas dalam satu tempat.",
           apps: ["Figma"],
-          badge: "UI/UX",
+          badge: "UI Design",
         },
         {
           filter: "video",
@@ -407,6 +395,7 @@ const elements = {
   loaderBar: document.getElementById('loaderBar'),
   loaderPercent: document.getElementById('loaderPercent'),
   navbar: document.getElementById('navbar'),
+  themeToggle: document.getElementById('themeToggle'),
   hamburger: document.getElementById('hamburger'),
   mobileMenu: document.getElementById('mobileMenu'),
   backToTop: document.getElementById('backToTop'),
@@ -429,11 +418,135 @@ const elements = {
   modalApplications: document.getElementById('modalApplications'),
   modalActions: document.getElementById('modalActions'),
   typedText: document.getElementById('typedText'),
+  mobileSheet: document.getElementById('mobileSheet'),
+  mobileSheetHandle: document.getElementById('mobileSheetHandle'),
+  bottomNav: document.getElementById('bottomNav'),
 };
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 0. Tema Gelap/Terang dengan Animasi Wipe
+const THEME_STORAGE_KEY = 'narzetts-theme';
+const THEME_COLORS = { dark: '#000000', light: '#f4f4ec' };
+let themeTransitioning = false;
+
+function currentTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function updateThemeUi(theme) {
+  const isLight = theme === 'light';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', THEME_COLORS[theme]);
+  if (elements.themeToggle) {
+    elements.themeToggle.setAttribute('aria-label', isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
+    elements.themeToggle.setAttribute('title', isLight ? 'Mode gelap' : 'Mode terang');
+  }
+}
+
+function applyTheme(theme, persist = true) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (_) {}
+  }
+  updateThemeUi(theme);
+}
+
+function runFallbackWipe(theme) {
+  const rect = elements.themeToggle.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const overlay = document.createElement('div');
+  overlay.className = 'theme-wipe-overlay';
+  overlay.style.background = THEME_COLORS[theme];
+  overlay.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+  document.body.appendChild(overlay);
+  const anim = overlay.animate(
+    [
+      { clipPath: `circle(0px at ${x}px ${y}px)` },
+      { clipPath: `circle(${radius}px at ${x}px ${y}px)` },
+    ],
+    { duration: 620, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)', fill: 'forwards' }
+  );
+  const finish = () => {
+    overlay.remove();
+    themeTransitioning = false;
+  };
+  anim.onfinish = () => {
+    applyTheme(theme);
+    const fade = overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' });
+    fade.onfinish = finish;
+    fade.oncancel = finish;
+  };
+  anim.oncancel = finish;
+}
+
+function toggleTheme() {
+  if (themeTransitioning) return;
+  const theme = currentTheme() === 'light' ? 'dark' : 'light';
+  if (prefersReducedMotion || !elements.themeToggle) {
+    applyTheme(theme);
+    return;
+  }
+  if (typeof document.startViewTransition !== 'function') {
+    themeTransitioning = true;
+    runFallbackWipe(theme);
+    return;
+  }
+  const rect = elements.themeToggle.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  themeTransitioning = true;
+  const transition = document.startViewTransition(() => applyTheme(theme));
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
+        },
+        {
+          duration: 620,
+          easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    })
+    .catch(() => {});
+  transition.finished.catch(() => {}).finally(() => {
+    themeTransitioning = false;
+  });
+}
+
+updateThemeUi(currentTheme());
+if (elements.themeToggle) {
+  elements.themeToggle.addEventListener('click', toggleTheme);
+}
+if (window.matchMedia) {
+  const schemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+  const handleSchemeChange = (event) => {
+    if (getSavedTheme()) return;
+    const theme = event.matches ? 'light' : 'dark';
+    if (theme !== currentTheme()) applyTheme(theme, false);
+  };
+  if (schemeQuery.addEventListener) schemeQuery.addEventListener('change', handleSchemeChange);
+  else if (schemeQuery.addListener) schemeQuery.addListener(handleSchemeChange);
+}
 
 // 1. Terminal Typing Effect in Hero
 const typingPhrases = ['Web Developer', 'Video Editor', 'UI Designer'];
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let phraseIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
@@ -504,6 +617,19 @@ if (isFinePointer && elements.cursorDot && elements.cursorRing) {
   }, { passive: true });
 }
 
+// 2b. Spotlight Card (delegasi pointer, hanya mouse dan tanpa reduced motion)
+if (isFinePointer && !prefersReducedMotion) {
+  const spotlightSelector = '.project-card, .category-card, .tool-card, .stat-card, .contact-item';
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    const card = event.target.closest(spotlightSelector);
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+  }, { passive: true });
+}
+
 // 3. Fast & Smooth Page Loader
 function finishLoader() {
   if (!elements.loader || elements.loader.classList.contains('done')) return;
@@ -528,21 +654,144 @@ const loaderInterval = setInterval(() => {
 
 window.addEventListener('load', finishLoader);
 
-// 4. Mobile Menu Navigation
+// 4. Mobile Menu (Bottom Sheet) & Bottom Navigation
+let sheetDrag = null;
+
+function resetSheetDrag() {
+  sheetDrag = null;
+  if (elements.mobileMenu) elements.mobileMenu.classList.remove('dragging');
+  if (elements.mobileSheet) elements.mobileSheet.style.transform = '';
+}
+
+function setMobileMenu(open) {
+  if (!elements.hamburger || !elements.mobileMenu) return;
+  if (!open) resetSheetDrag();
+  elements.hamburger.classList.toggle('active', open);
+  elements.hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  elements.mobileMenu.classList.toggle('active', open);
+  if (open) elements.mobileMenu.removeAttribute('inert');
+  else elements.mobileMenu.setAttribute('inert', '');
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
 if (elements.hamburger && elements.mobileMenu) {
+  elements.hamburger.setAttribute('aria-expanded', 'false');
   elements.hamburger.addEventListener('click', () => {
-    const isActive = elements.hamburger.classList.toggle('active');
-    elements.mobileMenu.classList.toggle('active', isActive);
-    document.body.style.overflow = isActive ? 'hidden' : '';
+    setMobileMenu(!elements.mobileMenu.classList.contains('active'));
   });
 
   document.querySelectorAll('.mobile-menu nav a').forEach((link) => {
-    link.addEventListener('click', () => {
-      elements.hamburger.classList.remove('active');
-      elements.mobileMenu.classList.remove('active');
-      document.body.style.overflow = '';
-    });
+    link.addEventListener('click', () => setMobileMenu(false));
   });
+
+  elements.mobileMenu.addEventListener('click', (event) => {
+    if (event.target === elements.mobileMenu) setMobileMenu(false);
+  });
+
+  const handle = elements.mobileSheetHandle;
+  const sheet = elements.mobileSheet;
+  if (handle && sheet) {
+    handle.addEventListener('pointerdown', (event) => {
+      if (!elements.mobileMenu.classList.contains('active')) return;
+      if (event.button !== undefined && event.button !== 0) return;
+      sheetDrag = {
+        id: event.pointerId,
+        startY: event.clientY,
+        startTime: performance.now(),
+        dy: 0,
+      };
+      elements.mobileMenu.classList.add('dragging');
+      try {
+        handle.setPointerCapture(event.pointerId);
+      } catch (_) {}
+    });
+
+    handle.addEventListener('pointermove', (event) => {
+      if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
+      const dy = Math.max(0, event.clientY - sheetDrag.startY);
+      sheetDrag.dy = dy;
+      sheet.style.transform = `translateY(${dy}px)`;
+      event.preventDefault();
+    });
+
+    const finishDrag = (event) => {
+      if (!sheetDrag || (event && event.pointerId !== sheetDrag.id)) return;
+      const drag = sheetDrag;
+      const elapsed = Math.max(1, performance.now() - drag.startTime);
+      const velocity = drag.dy / elapsed;
+      sheetDrag = null;
+      elements.mobileMenu.classList.remove('dragging');
+      sheet.style.transform = '';
+      try {
+        handle.releasePointerCapture(drag.id);
+      } catch (_) {}
+      if (drag.dy > 96 || velocity > 0.55) setMobileMenu(false);
+    };
+
+    handle.addEventListener('pointerup', finishDrag);
+    handle.addEventListener('pointercancel', finishDrag);
+  }
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if (!elements.mobileMenu || !elements.mobileMenu.classList.contains('active')) return;
+  setMobileMenu(false);
+  if (elements.hamburger) elements.hamburger.focus();
+});
+
+const bottomNav = elements.bottomNav;
+const bottomNavItems = bottomNav ? [...bottomNav.querySelectorAll('.bottom-nav__item')] : [];
+const bottomNavIndicator = bottomNav ? bottomNav.querySelector('.bottom-nav__indicator') : null;
+const NAV_SECTION_IDS = ['hero', 'about', 'resume', 'skills', 'tools', 'projects', 'contact'];
+let activeBottomNav = 'hero';
+
+function positionBottomNavIndicator(animate = true) {
+  if (!bottomNav || !bottomNavIndicator) return;
+  const active = bottomNavItems.find((item) => item.dataset.nav === activeBottomNav);
+  if (!active) return;
+  if (!animate) bottomNav.classList.add('no-motion');
+  const navRect = bottomNav.getBoundingClientRect();
+  const activeRect = active.getBoundingClientRect();
+  bottomNavIndicator.style.width = `${activeRect.width}px`;
+  bottomNavIndicator.style.transform = `translateX(${activeRect.left - navRect.left}px)`;
+  if (!animate) {
+    void bottomNavIndicator.offsetWidth;
+    bottomNav.classList.remove('no-motion');
+  }
+}
+
+function setActiveBottomNav(key, animate = true) {
+  if (!bottomNav) return;
+  if (key !== activeBottomNav) {
+    activeBottomNav = key;
+    bottomNavItems.forEach((item) => {
+      const active = item.dataset.nav === key;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    });
+  }
+  positionBottomNavIndicator(animate);
+}
+
+function updateBottomNav() {
+  if (!bottomNav) return;
+  let key = 'hero';
+  const doc = document.documentElement;
+  if (window.scrollY + window.innerHeight >= doc.scrollHeight - 8) {
+    key = 'contact';
+  } else {
+    const marker = window.innerHeight * 0.42;
+    let current = 'hero';
+    NAV_SECTION_IDS.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section && section.getBoundingClientRect().top <= marker) current = id;
+    });
+    if (current === 'projects') key = currentCategory === 'dokumentasi' ? 'dokumentasi' : 'projects';
+    else if (current === 'contact') key = 'contact';
+  }
+  setActiveBottomNav(key);
 }
 
 // 5. Scroll Optimization (Navbar & Back To Top)
@@ -553,11 +802,16 @@ window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
       if (elements.navbar) elements.navbar.classList.toggle('scrolled', scrollY > 50);
       if (elements.backToTop) elements.backToTop.classList.toggle('visible', scrollY > 500);
+      updateBottomNav();
       ticking = false;
     });
     ticking = true;
   }
 }, { passive: true });
+
+window.addEventListener('resize', () => {
+  requestAnimationFrame(() => positionBottomNavIndicator(false));
+});
 
 if (elements.backToTop) {
   elements.backToTop.addEventListener('click', () => {
@@ -584,23 +838,35 @@ function initRevealObserver() {
   document.querySelectorAll('.reveal:not(.revealed)').forEach((el) => revealObserver.observe(el));
 }
 
+const ROLL_DIGITS = '0123456789';
+function buildRollingNumber(el, target) {
+  const digits = String(target).split('');
+  el.setAttribute('aria-label', String(target));
+  el.classList.add('stat-number--rolling');
+  el.innerHTML = digits
+    .map((digit, index) => {
+      const strip = `${ROLL_DIGITS}${ROLL_DIGITS}`
+        .split('')
+        .map((d) => `<span>${d}</span>`)
+        .join('');
+      return `<span class="roll-col" aria-hidden="true" style="--delay:${index * 90}ms"><span class="roll-strip" style="--roll:-${10 + Number(digit)}em">${strip}</span></span>`;
+    })
+    .join('');
+}
+
 const statsObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const target = parseInt(entry.target.getAttribute('data-count'), 10) || 0;
-        let count = 0;
-        const step = Math.max(1, Math.floor(target / 40));
-        const timer = setInterval(() => {
-          count += step;
-          if (count >= target) {
-            count = target;
-            clearInterval(timer);
-          }
-          entry.target.textContent = `${count}`;
-        }, 30);
-        statsObserver.unobserve(entry.target);
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (prefersReducedMotion) {
+        el.textContent = `${target}`;
+      } else {
+        buildRollingNumber(el, target);
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('rolling')));
       }
+      statsObserver.unobserve(el);
     });
   },
   { threshold: 0.5 }
@@ -612,7 +878,7 @@ const PROJECT_CATEGORIES = ['web', 'design', 'video', 'wordpress', 'spreadsheet'
 const CATEGORY_KEYS = ['web', 'dokumentasi', 'design', 'video', 'wordpress', 'spreadsheet'];
 const CATEGORY_TITLES = {
   web: 'Web Development',
-  design: 'UI/UX Design',
+  design: 'UI Design',
   video: 'Video Production',
   wordpress: 'WordPress Development',
   spreadsheet: 'Spreadsheet',
@@ -692,54 +958,104 @@ function updateCategoryCounts() {
   }
 }
 
-function renderProjects(filter = currentCategory) {
+let projectRenderToken = 0;
+
+function renderProjects(filter = currentCategory, options = {}) {
   if (!elements.projectsGrid) return;
+  const grid = elements.projectsGrid;
+  const token = ++projectRenderToken;
+  const oldCards = [...grid.querySelectorAll('.project-card')];
 
-  const filtered = projectsData
-    .map((project, index) => ({ project, index }))
-    .filter(({ project }) => project.filter === filter);
+  const commit = () => {
+    if (token !== projectRenderToken) return;
 
-  if (elements.projectsTitle) {
-    elements.projectsTitle.textContent = CATEGORY_TITLES[filter] || filter;
+    const filtered = projectsData
+      .map((project, index) => ({ project, index }))
+      .filter(({ project }) => project.filter === filter);
+
+    if (elements.projectsTitle) {
+      elements.projectsTitle.textContent = CATEGORY_TITLES[filter] || filter;
+    }
+    if (elements.projectsCount) {
+      elements.projectsCount.textContent = `${filtered.length} proyek`;
+    }
+
+    let html = '';
+    filtered.forEach(({ project, index }) => {
+      const langHtml = project.languages && project.languages.length
+        ? `<div class="project-meta-row"><span class="project-meta-label">Stack Teknologi</span>${project.languages.map((l) => `<span class="project-tag lang">${l}</span>`).join('')}</div>`
+        : '';
+
+      const appHtml = project.apps && project.apps.length
+        ? `<div class="project-meta-row"><span class="project-meta-label">Aplikasi</span>${project.apps.map((a) => `<span class="project-tag app">${a}</span>`).join('')}</div>`
+        : '';
+
+      const actionHtml = projectActionsHtml(project);
+
+      html += `<div class="project-card reveal" data-index="${index}" role="button" tabindex="0" aria-label="Lihat detail ${project.title}">
+        <div class="project-image">
+          <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async"/>
+          <span class="project-image-badge">${project.badge}</span>
+          <span class="project-image-preview-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">${project.title}</h3>
+          <p class="project-desc">${project.shortDesc}</p>
+          <div class="project-meta">${langHtml}${appHtml}</div>
+          ${actionHtml ? `<div class="project-actions">${actionHtml}</div>` : ''}
+        </div>
+      </div>`;
+    });
+
+    const oldHeight = grid.offsetHeight;
+    grid.innerHTML = html || '<p class="noscript-note" style="grid-column: 1 / -1">Belum ada proyek di kategori ini.</p>';
+    grid.querySelectorAll('.project-card').forEach((card, i) => {
+      card.style.setProperty('--stagger-i', String(Math.min(i, 8)));
+    });
+
+    if (!prefersReducedMotion && oldCards.length && oldHeight > 0) {
+      const newHeight = grid.offsetHeight;
+      if (Math.abs(newHeight - oldHeight) > 2 && typeof grid.animate === 'function') {
+        grid.style.overflow = 'hidden';
+        grid.style.alignContent = 'start';
+        const anim = grid.animate(
+          [{ height: `${oldHeight}px` }, { height: `${newHeight}px` }],
+          { duration: 420, easing: 'cubic-bezier(0.22, 1.25, 0.36, 1)' }
+        );
+        const clear = () => {
+          grid.style.overflow = '';
+          grid.style.alignContent = '';
+        };
+        anim.onfinish = clear;
+        anim.oncancel = clear;
+      }
+    }
+
+    initRevealObserver();
+  };
+
+  if (options.exit && !prefersReducedMotion && oldCards.length) {
+    let maxDelay = 0;
+    oldCards.forEach((card, i) => {
+      if (typeof card.animate !== 'function') return;
+      const delay = Math.min(i, 7) * 18;
+      maxDelay = Math.max(maxDelay, delay);
+      card.animate(
+        [
+          { opacity: 1, transform: 'translateY(0) scale(1)' },
+          { opacity: 0, transform: 'translateY(12px) scale(0.97)' },
+        ],
+        { duration: 170, delay, easing: 'cubic-bezier(0.4, 0, 0.8, 1)', fill: 'forwards' }
+      );
+    });
+    setTimeout(commit, maxDelay + 190);
+  } else {
+    commit();
   }
-  if (elements.projectsCount) {
-    elements.projectsCount.textContent = `${filtered.length} proyek`;
-  }
-
-  let html = '';
-  filtered.forEach(({ project, index }) => {
-    const langHtml = project.languages && project.languages.length
-      ? `<div class="project-meta-row"><span class="project-meta-label">Stack Teknologi</span>${project.languages.map((l) => `<span class="project-tag lang">${l}</span>`).join('')}</div>`
-      : '';
-
-    const appHtml = project.apps && project.apps.length
-      ? `<div class="project-meta-row"><span class="project-meta-label">Aplikasi</span>${project.apps.map((a) => `<span class="project-tag app">${a}</span>`).join('')}</div>`
-      : '';
-
-    const actionHtml = projectActionsHtml(project);
-
-    html += `<div class="project-card reveal" data-index="${index}" role="button" tabindex="0" aria-label="Lihat detail ${project.title}">
-      <div class="project-image">
-        <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async"/>
-        <span class="project-image-badge">${project.badge}</span>
-        <span class="project-image-preview-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-          </svg>
-        </span>
-      </div>
-      <div class="project-info">
-        <h3 class="project-title">${project.title}</h3>
-        <p class="project-desc">${project.shortDesc}</p>
-        <div class="project-meta">${langHtml}${appHtml}</div>
-        ${actionHtml ? `<div class="project-actions">${actionHtml}</div>` : ''}
-      </div>
-    </div>`;
-  });
-
-  elements.projectsGrid.innerHTML = html || '<p class="noscript-note" style="grid-column: 1 / -1">Belum ada proyek di kategori ini.</p>';
-
-  initRevealObserver();
 }
 
 function loadGaleriScript(src) {
@@ -802,7 +1118,8 @@ function closeGalleryOverlays() {
 
 function activateCategory(key, opts = {}) {
   const category = CATEGORY_KEYS.includes(key) ? key : 'web';
-  const changed = category !== currentCategory;
+  const previous = currentCategory;
+  const changed = category !== previous;
   currentCategory = category;
 
   elements.categoryCards.forEach((card) => {
@@ -814,11 +1131,18 @@ function activateCategory(key, opts = {}) {
   if (elements.galeriPanel) elements.galeriPanel.hidden = !isGallery;
 
   if (isGallery) {
+    if (changed) {
+      projectRenderToken += 1;
+      closeGalleryOverlays();
+    }
     ensureGaleriLoaded();
   } else {
     if (changed) closeGalleryOverlays();
-    renderProjects(category);
+    const exit = changed && previous !== 'dokumentasi';
+    renderProjects(category, { exit });
   }
+
+  updateBottomNav();
 
   if (opts.updateHash) {
     const hash = `#${category}`;
@@ -873,18 +1197,202 @@ window.addEventListener('hashchange', () => {
   scrollToProjects(true);
 });
 
-// 8. Project Details Modal
+// 8. Project Details Modal (Shared Element, Spring & Exit Animation)
 let lastFocusedCard = null;
+let modalClosing = false;
+let modalCloseTimer = null;
+let modalOpenAnim = null;
+const SHARED_CLOSE_MS = 340;
 
-function closeModal() {
+function cancelModalOpenAnimation() {
+  if (modalOpenAnim) {
+    modalOpenAnim.cancel();
+    modalOpenAnim = null;
+  }
+}
+
+function removeSharedClones() {
+  document.querySelectorAll('.shared-element-clone').forEach((clone) => {
+    if (typeof clone.getAnimations === 'function') {
+      clone.getAnimations().forEach((anim) => anim.cancel());
+    }
+    clone.remove();
+  });
+}
+
+function playSharedElement(source, fromRect, toRect, duration, easing, onDone) {
+  if (!source || !fromRect || !toRect || typeof Element.prototype.animate !== 'function') {
+    if (onDone) onDone();
+    return;
+  }
+  const clone = document.createElement('img');
+  clone.className = 'shared-element-clone';
+  clone.src = source;
+  clone.alt = '';
+  clone.setAttribute('aria-hidden', 'true');
+  clone.style.left = `${fromRect.left}px`;
+  clone.style.top = `${fromRect.top}px`;
+  clone.style.width = `${fromRect.width}px`;
+  clone.style.height = `${fromRect.height}px`;
+  document.body.appendChild(clone);
+
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (clone.isConnected) clone.remove();
+    if (onDone) onDone();
+  };
+  const anim = clone.animate(
+    [
+      { transform: 'translate(0px, 0px)', width: `${fromRect.width}px`, height: `${fromRect.height}px` },
+      {
+        transform: `translate(${toRect.left - fromRect.left}px, ${toRect.top - fromRect.top}px)`,
+        width: `${toRect.width}px`,
+        height: `${toRect.height}px`,
+      },
+    ],
+    { duration, easing, fill: 'forwards' }
+  );
+  anim.onfinish = finish;
+  anim.oncancel = finish;
+}
+
+function openProjectModal(card, project) {
+  if (!elements.modalOverlay || !project) return;
+  if (modalClosing) finalizeModalClose();
+  removeSharedClones();
+
+  elements.modalTitle.textContent = project.title.toUpperCase();
+  elements.modalCategory.textContent = project.category;
+  elements.modalHeading.textContent = project.title;
+  elements.modalDesc.textContent = project.fullDesc;
+  elements.modalImage.src = project.image;
+  elements.modalImage.alt = project.title;
+
+  // Languages
+  const hasLanguages = project.languages && project.languages.length > 0;
+  elements.modalLangRow.style.display = hasLanguages ? 'flex' : 'none';
+  elements.modalLanguages.innerHTML = hasLanguages
+    ? project.languages.map((lang) => `<span class="modal-detail-tag lang">${lang}</span>`).join('')
+    : '';
+
+  // Applications
+  elements.modalApplications.innerHTML = project.apps && project.apps.length
+    ? project.apps.map((app) => `<span class="modal-detail-tag app">${app}</span>`).join('')
+    : '';
+
+  // Action buttons
+  elements.modalActions.innerHTML = projectActionsHtml(project);
+
+  cancelModalOpenAnimation();
+  elements.modalOverlay.classList.add('active');
+  elements.modalOverlay.classList.remove('closing');
+  document.body.style.overflow = 'hidden';
+  lastFocusedCard = card;
+
+  const modalEl = elements.modalOverlay.querySelector('.modal');
+  const sourceImg = card.querySelector('.project-image img');
+  const modalImage = elements.modalImage;
+  const preview = elements.modalOverlay.querySelector('.modal-preview');
+  let fromRect = null;
+  let toRect = null;
+  if (!prefersReducedMotion && sourceImg && modalImage && preview) {
+    toRect = preview.getBoundingClientRect();
+    fromRect = sourceImg.getBoundingClientRect();
+  }
+
+  if (modalEl && !prefersReducedMotion && typeof modalEl.animate === 'function') {
+    const spring = getComputedStyle(modalEl).getPropertyValue('--ease-spring').trim() || 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+    modalOpenAnim = modalEl.animate(
+      [
+        { transform: 'scale(0.94) translateY(18px)' },
+        { transform: 'scale(1) translateY(0)' },
+      ],
+      { duration: 420, easing: spring }
+    );
+    modalOpenAnim.onfinish = () => { modalOpenAnim = null; };
+  }
+
+  if (fromRect && toRect && sourceImg) {
+    modalImage.classList.add('shared-hidden');
+    playSharedElement(
+      sourceImg.currentSrc || sourceImg.src,
+      fromRect,
+      toRect,
+      420,
+      'cubic-bezier(0.22, 1.25, 0.36, 1)',
+      () => {
+        if (modalClosing || !elements.modalOverlay.classList.contains('active')) return;
+        modalImage.classList.remove('shared-hidden');
+        if (typeof modalImage.animate === 'function') {
+          modalImage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+        }
+      }
+    );
+  } else if (modalImage) {
+    modalImage.classList.remove('shared-hidden');
+  }
+
+  requestAnimationFrame(() => {
+    if (elements.modalCloseBtn && !modalClosing) elements.modalCloseBtn.focus();
+  });
+}
+
+function finalizeModalClose() {
+  if (modalCloseTimer) {
+    clearTimeout(modalCloseTimer);
+    modalCloseTimer = null;
+  }
+  modalClosing = false;
+  cancelModalOpenAnimation();
+  removeSharedClones();
   if (elements.modalOverlay) {
-    elements.modalOverlay.classList.remove('active');
+    elements.modalOverlay.classList.remove('active', 'closing');
+  }
+  if (elements.modalImage) elements.modalImage.classList.remove('shared-hidden');
+  const cardToFocus = lastFocusedCard;
+  lastFocusedCard = null;
+  if (!elements.mobileMenu || !elements.mobileMenu.classList.contains('active')) {
     document.body.style.overflow = '';
   }
-  if (lastFocusedCard) {
-    lastFocusedCard.focus();
-    lastFocusedCard = null;
+  if (cardToFocus && document.contains(cardToFocus)) {
+    cardToFocus.focus({ preventScroll: true });
   }
+}
+
+function closeModal() {
+  if (!elements.modalOverlay || !elements.modalOverlay.classList.contains('active') || modalClosing) return;
+  if (prefersReducedMotion) {
+    elements.modalOverlay.classList.add('closing');
+    finalizeModalClose();
+    return;
+  }
+  const card = lastFocusedCard;
+  const sourceImg = card ? card.querySelector('.project-image img') : null;
+  const modalImage = elements.modalImage;
+  modalClosing = true;
+  cancelModalOpenAnimation();
+  elements.modalOverlay.classList.add('closing');
+  document.body.style.overflow = '';
+  removeSharedClones();
+
+  if (sourceImg && modalImage && card && document.contains(card)) {
+    const fromRect = modalImage.getBoundingClientRect();
+    const toRect = sourceImg.getBoundingClientRect();
+    if (fromRect.width > 0 && toRect.width > 0) {
+      modalImage.classList.add('shared-hidden');
+      playSharedElement(
+        modalImage.currentSrc || modalImage.src || sourceImg.currentSrc || sourceImg.src,
+        fromRect,
+        toRect,
+        SHARED_CLOSE_MS,
+        'cubic-bezier(0.4, 0, 0.2, 1)',
+        () => {}
+      );
+    }
+  }
+  modalCloseTimer = setTimeout(finalizeModalClose, SHARED_CLOSE_MS + 30);
 }
 
 if (elements.projectsGrid) {
@@ -904,35 +1412,7 @@ if (elements.projectsGrid) {
 
     const project = projectsData[parseInt(card.getAttribute('data-index'), 10)];
     if (!project) return;
-
-    elements.modalTitle.textContent = project.title.toUpperCase();
-    elements.modalCategory.textContent = project.category;
-    elements.modalHeading.textContent = project.title;
-    elements.modalDesc.textContent = project.fullDesc;
-    elements.modalImage.src = project.image;
-    elements.modalImage.alt = project.title;
-
-    // Languages
-    const hasLanguages = project.languages && project.languages.length > 0;
-    elements.modalLangRow.style.display = hasLanguages ? 'flex' : 'none';
-    elements.modalLanguages.innerHTML = hasLanguages
-      ? project.languages.map((lang) => `<span class="modal-detail-tag lang">${lang}</span>`).join('')
-      : '';
-
-    // Applications
-    elements.modalApplications.innerHTML = project.apps && project.apps.length
-      ? project.apps.map((app) => `<span class="modal-detail-tag app">${app}</span>`).join('')
-      : '';
-
-    // Action buttons
-    elements.modalActions.innerHTML = projectActionsHtml(project);
-
-    elements.modalOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    lastFocusedCard = card;
-    requestAnimationFrame(() => {
-      if (elements.modalCloseBtn) elements.modalCloseBtn.focus();
-    });
+    openProjectModal(card, project);
   });
 
   elements.projectsGrid.addEventListener('keydown', (e) => {
@@ -982,10 +1462,15 @@ document.addEventListener('DOMContentLoaded', () => {
     projectStatEl.setAttribute('data-count', projectsData.length);
   }
   updateCategoryCounts();
+  positionBottomNavIndicator(false);
   const hashCategory = categoryFromHash(location.hash);
   activateCategory(hashCategory || 'web', { updateHash: false });
   if (hashCategory) {
-    requestAnimationFrame(() => scrollToProjects(false));
+    requestAnimationFrame(() => {
+      scrollToProjects(false);
+      updateBottomNav();
+      positionBottomNavIndicator(false);
+    });
   }
   initRevealObserver();
 });
